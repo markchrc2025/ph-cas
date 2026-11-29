@@ -26,7 +26,7 @@ CASES = [
          ["Click the menu at the top of the sidebar (Sentire Ledger (staging) with the arrow) > Your plan"],
          "None",
          ["A dialog titled \"Your plan: Team\"; rows Users, Companies, Branches besides the head office, Invoices this month, each \"no limit\" (staging's add-ons)",
-          "\"Paid until\" with a date 30 days after the staging site was set up", "A link \"Change plan\""], "P2", "", "None"),
+          "\"Paid until\" with a date 30 days after the staging site was set up", "\"Change plan\", shown as a link"], "P2", "", "None"),
     case("LDG-PS-004", "Help > Your plan", I, "The Accountant cannot change the plan", "Accountant A", "None",
          ["Sidebar menu (top) > Your plan > Change plan"],
          "None",
