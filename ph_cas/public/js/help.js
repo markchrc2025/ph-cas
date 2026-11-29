@@ -16,10 +16,27 @@ ph_cas.show_plan = function () {
 			`<p>${e(p.note)}</p><table style="width:100%;margin:8px 0">${rows}</table>`
 			+ (p.modules_on.length ? `<p style="color:var(--text-muted)">${__("Modules on")}: ${p.modules_on.map(e).join(", ")}</p>` : "")
 			+ (dates.length ? `<p>${dates.join("<br>")}</p>` : "")
-			+ `<p><a href="#" class="ph-change-plan">${__("Change plan")}</a> &middot; ${contact}</p>`
+			+ `<p><button type="button" class="btn btn-link btn-xs ph-change-plan" style="padding:0;vertical-align:baseline">${__("Change plan")}</button>${contact ? ` &middot; ${contact}` : ""}</p>`
 			+ `<p style="color:var(--text-muted);font-size:11px">${__("Build")} ${e(frappe.boot.ph_cas_build || "")}</p>` });
-		$(".ph-change-plan").last().on("click", (ev) => { ev.preventDefault(); ph_cas.change_plan(); });  // B97 (LDG-250): opens over Your plan; closing Your plan first closed it too
+		// B98 (LDG-250): a button, not a link, so the desk router does not close Your plan on the
+		// first click. Your plan closes first; Change plan opens once it is fully gone, alone.
+		frappe.msg_dialog.$wrapper.find(".ph-change-plan").on("click", (ev) => {
+			ev.preventDefault();
+			ev.stopPropagation();
+			ph_cas.after_msgprint_closes(ph_cas.change_plan);
+		});
 	});
+};
+
+// B98: run fn once the message dialog has finished closing (at once if it is not open)
+ph_cas.after_msgprint_closes = function (fn) {
+	const md = frappe.msg_dialog;
+	if (!md || !md.$wrapper.is(":visible")) return fn();
+	let done = false;
+	const go = () => { if (!done) { done = true; fn(); } };
+	md.$wrapper.one("hidden.bs.modal", go);
+	md.hide();
+	setTimeout(go, 600);  // in case the closing animation never reports back
 };
 
 // B93: the Owner moves the site up or down a tier. An upgrade applies now; a downgrade at the

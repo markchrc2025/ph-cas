@@ -10,6 +10,11 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B98 Fixes from UAT retest 7 (29 Nov 2026)
+- LDG-250 (PS-004, PS-005 step 1): the first click on Change plan closed Your plan and opened nothing; a second try opened it behind Your plan. Change plan is now a button (a link let the desk router close Your plan), Your plan closes first and Change plan opens once it has fully closed, on its own. The stray " ·" after it is gone when no contact address is set.
+- Retest 7 observation: an Accountant landing on the setup home saw "Insufficient Permission for Accounting Dimension". Accounts User (every role set) now reads accounting dimensions (roles.grant_read); only the managers change them.
+- Tests: +3 (test_b98_retest7).
+
 ## B97 Fixes from UAT retest 6 (28 Nov 2026)
 - LDG-183 (regression from B94): Staff, which now reads the Purchase Invoice list, was offered Record an expense. The button shows only for a role that may post bills, and record_expense refuses Staff with "Your role may not post bills or expenses."
 - LDG-250: Help > Your plan > Change plan opens on the first click (it opens over Your plan; closing Your plan first closed it too).
