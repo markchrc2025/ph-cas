@@ -16,9 +16,9 @@ ph_cas.show_plan = function () {
 			`<p>${e(p.note)}</p><table style="width:100%;margin:8px 0">${rows}</table>`
 			+ (p.modules_on.length ? `<p style="color:var(--text-muted)">${__("Modules on")}: ${p.modules_on.map(e).join(", ")}</p>` : "")
 			+ (dates.length ? `<p>${dates.join("<br>")}</p>` : "")
-			+ `<p><button type="button" class="btn btn-link btn-xs ph-change-plan" style="padding:0;vertical-align:baseline">${__("Change plan")}</button>${contact ? ` &middot; ${contact}` : ""}</p>`
+			+ `<p><button type="button" class="btn btn-link btn-xs ph-change-plan" style="padding:0;border:0;background:none;vertical-align:baseline;font-size:inherit;color:var(--blue-600, #2563eb);text-decoration:underline;cursor:pointer">${__("Change plan")}</button>${contact ? ` &middot; ${contact}` : ""}</p>`
 			+ `<p style="color:var(--text-muted);font-size:11px">${__("Build")} ${e(frappe.boot.ph_cas_build || "")}</p>` });
-		// B98 (LDG-250): a button, not a link, so the desk router does not close Your plan on the
+		// B98 (LDG-250): a button, not a link, styled as a link (B99, LDG-253), so the desk router does not close Your plan on the
 		// first click. Your plan closes first; Change plan opens once it is fully gone, alone.
 		frappe.msg_dialog.$wrapper.find(".ph-change-plan").on("click", (ev) => {
 			ev.preventDefault();
