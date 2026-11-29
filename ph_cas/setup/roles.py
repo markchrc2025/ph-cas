@@ -142,6 +142,27 @@ def grant_cancel():
             frappe.clear_cache(doctype=doctype)
 
 
+# B98 (UAT retest 7): the desk reads the accounting dimensions on load; ERPNext lets only the
+# managers read them, so an Accountant saw "Insufficient Permission for Accounting Dimension".
+# Every role set reads them (the dimensions are picked on entries); only managers change them.
+READ_RIGHTS = (("Accounting Dimension", "Accounts User"),)
+
+
+def grant_read():
+    from frappe.permissions import add_permission
+
+    for doctype, role in READ_RIGHTS:
+        if not frappe.db.exists("DocType", doctype):
+            continue
+        if frappe.db.exists("Custom DocPerm", {"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0}):
+            continue
+        if frappe.db.exists("DocPerm", {"parent": doctype, "role": role, "permlevel": 0, "read": 1}) \
+                and not frappe.db.exists("Custom DocPerm", {"parent": doctype}):
+            continue
+        add_permission(doctype, role, 0)
+        frappe.clear_cache(doctype=doctype)
+
+
 def setup():
     """Idempotent. Written directly rather than through Role Profile.save, whose on_update queues a
     background job and locks the record until it runs (a second migrate then fails); the profile's
@@ -150,6 +171,7 @@ def setup():
         frappe.get_doc({"doctype": "Role", "role_name": CASHIER_ROLE, "desk_access": 1}).insert(ignore_permissions=True)
     _rename_old_profiles()
     grant_cancel()
+    grant_read()
     for name, roles in PROFILES.items():
         roles = [r for r in roles if frappe.db.exists("Role", r)]
         if frappe.db.exists("Role Profile", name):
