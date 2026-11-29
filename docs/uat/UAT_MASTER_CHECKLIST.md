@@ -10,7 +10,7 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 | 2 | [Paid in full now, credit card and counter views](paid-now-card-counter/UAT_LDG_paid-now-card-counter_0.1.0+cb9827a95550.xlsx) | LDG-148 | 15 | 7 | 0 | 10 | 0 | 1 | 3 | 1 |
 | 3 | [Record an expense](record-expense/UAT_LDG_record-expense_0.1.0+4b25ccde6d8c.xlsx) | LDG-144 | 9 | 7 | 0 | 0 | 0 | 7 | 1 | 1 |
 | 4 | [Roles and permissions](roles-permissions/UAT_LDG_roles-permissions_0.1.0+cb9827a95550.xlsx) | LDG-154 | 40 | 29 | 0 | 5 | 11 | 15 | 14 | 4 |
-| 5 | [Role homes, counter view and Help menu](role-homes/UAT_LDG_role-homes_0.1.0+cb9827a95550.xlsx) | LDG-147 | 10 | 2 | 0 | 4 | 1 | 2 | 3 | 0 |
+| 5 | [Role homes, counter view and Help menu](role-homes/UAT_LDG_role-homes_0.1.0+886a9f4c8145.xlsx) | LDG-147 | 11 | 2 | 0 | 4 | 1 | 3 | 3 | 0 |
 | 6 | [Reports page](reports-page/UAT_LDG_reports-page_0.1.0+cb9827a95550.xlsx) | LDG-155 | 12 | 7 | 1 | 6 | 1 | 3 | 3 | 0 |
 | 7 | [Sales and collections](sales-collections/UAT_LDG_sales-collections_0.1.0+a06e212f8700.xlsx) | LDG-156 | 16 | 10 | 2 | 2 | 1 | 10 | 2 | 1 |
 | 8 | [Masters and stock](masters-stock/UAT_LDG_masters-stock_0.1.0+cb9827a95550.xlsx) | LDG-161 | 11 | 7 | 0 | 0 | 2 | 6 | 4 | 1 |
@@ -25,8 +25,8 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 | 17 | [Print pack for the paper check](paper-check-pack/UAT_LDG_paper-check-pack_0.1.0+cb9827a95550.xlsx) | LDG-149 | 7 | 6 | 4 | 5 | 0 | 1 | 0 | 1 |
 | 18 | [Sentire Framework branding](framework-branding/UAT_LDG_framework-branding_0.1.0+4b25ccde6d8c.xlsx) | LDG-184 | 6 | 4 | 0 | 2 | 0 | 0 | 0 | 0 |
 | 19 | [Get to know Sentire Ledger checklist](get-to-know/UAT_LDG_get-to-know_0.1.0+a06e212f8700.xlsx) | LDG-153 | 10 | 7 | 0 | 8 | 0 | 1 | 0 | 1 |
-| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+4b25ccde6d8c.xlsx) | LDG-153 | 7 | 4 | 0 | 6 | 0 | 1 | 0 | 0 |
-| | **Total** | | **258** | **160** | **19** | **84** | **34** | **99** | **38** | **16** |
+| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+886a9f4c8145.xlsx) | LDG-153 | 7 | 4 | 0 | 6 | 0 | 1 | 0 | 0 |
+| | **Total** | | **259** | **160** | **19** | **84** | **34** | **100** | **38** | **16** |
 
 Role columns count the cases that sign in as that account (in the Role column or in the steps).
 
@@ -278,6 +278,7 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-GK-008 | get-to-know | P1 | Owner A | Another company's work does not tick this company's steps |
 | LDG-GK-009 | get-to-know | P1 | Owner A | Clicking a step's link does not tick it |
 | LDG-GK-010 | get-to-know | P1 | Accountant B | The other tenant sees only its own progress |
+| LDG-RH-011 | role-homes | P3 | Accountant A | The Accountant opens the setup home without a permission error |
 | LDG-SL-016 | sales-collections | P1 | Accountant A | HUMAN: the customer's 2307 is uploaded from the invoice it covers |
 | LDG-PU-012 | purchases-payables | P2 | Accountant A | Mark the 2307 issued to the supplier |
 | LDG-PU-013 | purchases-payables | P2 | Accountant A | HUMAN: the bill shows its 2307 and prints it |

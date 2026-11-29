@@ -79,4 +79,11 @@ CASES = [
      "Test Data": "None",
      "Expected Result": "1. The cards heading reads \"Business at a glance\" with the same 8 cards as LDG-RH-002\n2. Tiles: Sales, Purchases, Payments, BIR, Books, Reports\n3. No line \"Switched off, so hidden from every menu\" (that line is for System Managers only)",
      "Priority": "P2", "Depends On": "", "Side Effects": "None"},
+    {"Case ID": "LDG-RH-011", "Module": "Home", "Linked Issue": "LDG-252",
+     "Test Scenario": "The Accountant opens the setup home without a permission error",
+     "Role": "Accountant A", "Preconditions": "None",
+     "Test Steps": "1. Sign in as Accountant A\n2. In the address bar open https://ledger-staging.apps.sentire.solutions/desk/setup/home\n3. Wait 10 seconds",
+     "Test Data": "None",
+     "Expected Result": "1. The page loads\n2. No \"Permission Error\" popup and no \"Insufficient Permission for Accounting Dimension\" message appears",
+     "Priority": "P3", "Depends On": "", "Side Effects": "None"},
 ]

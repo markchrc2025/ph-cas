@@ -43,3 +43,5 @@ class TestB98Retest7(IntegrationTestCase):
         self.assertIn("ph_cas.after_msgprint_closes(ph_cas.change_plan)", js)
         self.assertIn('one("hidden.bs.modal"', js)
         self.assertIn('${contact ? ` &middot; ${contact}` : ""}', js)  # no stray dot without a contact
+        self.assertIn("text-decoration:underline", js)  # B99 (LDG-253): it still looks like a link
+        self.assertIn("color:var(--blue-600", js)

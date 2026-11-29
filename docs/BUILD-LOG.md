@@ -10,6 +10,10 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B99 Fix from UAT retest 8 (29 Nov 2026)
+- LDG-253 (PS-003): B98 made Change plan a button, which lost the link look (plain dark text). It is link-coloured and underlined again; it still opens Change plan on the first click.
+- Tests: test_b98_retest7 checks the link style.
+
 ## B98 Fixes from UAT retest 7 (29 Nov 2026)
 - LDG-250 (PS-004, PS-005 step 1): the first click on Change plan closed Your plan and opened nothing; a second try opened it behind Your plan. Change plan is now a button (a link let the desk router close Your plan), Your plan closes first and Change plan opens once it has fully closed, on its own. The stray " ·" after it is gone when no contact address is set.
 - Retest 7 observation: an Accountant landing on the setup home saw "Insufficient Permission for Accounting Dimension". Accounts User (every role set) now reads accounting dimensions (roles.grant_read); only the managers change them.
