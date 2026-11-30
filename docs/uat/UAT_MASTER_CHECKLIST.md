@@ -1,32 +1,32 @@
 # Sentire Ledger: full UAT checklist
 
-Build 0.1.0+cb9827a95550 (commit 6d4d4b0). Made by tools/uat/make_workbooks.py; do not edit by hand.
+Build 0.1.0+e014db15dbc5 (commit d1998c8). Made by tools/uat/make_workbooks.py; do not edit by hand.
 
 Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n"), on staging restarted once before the first. Later workbooks use data the earlier ones made; never deploy to staging during the run. The role sets and what each may do: [ROLE_MATRIX.md](ROLE_MATRIX.md). How to run: [UAT_RUNNER_GUIDE.md](UAT_RUNNER_GUIDE.md).
 
 | # | Workbook | UAT task | Cases | P1 | HUMAN | Owner A | Accounting Manager A | Accountant A | Staff A | Accountant B |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Company setup and modules](setup-company/UAT_LDG_setup-company_0.1.0+cb9827a95550.xlsx) | LDG-163 | 8 | 2 | 1 | 6 | 1 | 1 | 0 | 0 |
-| 2 | [Paid in full now, credit card and counter views](paid-now-card-counter/UAT_LDG_paid-now-card-counter_0.1.0+cb9827a95550.xlsx) | LDG-148 | 15 | 7 | 0 | 10 | 0 | 1 | 3 | 1 |
-| 3 | [Record an expense](record-expense/UAT_LDG_record-expense_0.1.0+4b25ccde6d8c.xlsx) | LDG-144 | 9 | 7 | 0 | 0 | 0 | 7 | 1 | 1 |
-| 4 | [Roles and permissions](roles-permissions/UAT_LDG_roles-permissions_0.1.0+cb9827a95550.xlsx) | LDG-154 | 40 | 29 | 0 | 5 | 11 | 15 | 14 | 4 |
-| 5 | [Role homes, counter view and Help menu](role-homes/UAT_LDG_role-homes_0.1.0+886a9f4c8145.xlsx) | LDG-147 | 11 | 2 | 0 | 4 | 1 | 3 | 3 | 0 |
-| 6 | [Reports page](reports-page/UAT_LDG_reports-page_0.1.0+cb9827a95550.xlsx) | LDG-155 | 12 | 7 | 1 | 6 | 1 | 3 | 3 | 0 |
-| 7 | [Sales and collections](sales-collections/UAT_LDG_sales-collections_0.1.0+a06e212f8700.xlsx) | LDG-156 | 16 | 10 | 2 | 2 | 1 | 10 | 2 | 1 |
-| 8 | [Masters and stock](masters-stock/UAT_LDG_masters-stock_0.1.0+cb9827a95550.xlsx) | LDG-161 | 11 | 7 | 0 | 0 | 2 | 6 | 4 | 1 |
-| 9 | [Purchases and payables](purchases-payables/UAT_LDG_purchases-payables_0.1.0+4b25ccde6d8c.xlsx) | LDG-157 | 14 | 7 | 2 | 0 | 2 | 9 | 2 | 1 |
-| 10 | [Approvals](approvals/UAT_LDG_approvals_0.1.0+cb9827a95550.xlsx) | LDG-162 | 11 | 7 | 0 | 0 | 6 | 7 | 1 | 0 |
-| 11 | [Journals and periods](journals-periods/UAT_LDG_journals-periods_0.1.0+a06e212f8700.xlsx) | LDG-158 | 8 | 4 | 0 | 3 | 2 | 3 | 1 | 0 |
-| 12 | [BIR returns](bir-returns/UAT_LDG_bir-returns_0.1.0+a06e212f8700.xlsx) | LDG-159 | 19 | 11 | 1 | 1 | 5 | 12 | 1 | 1 |
-| 13 | [Books and audit](books-audit/UAT_LDG_books-audit_0.1.0+cb9827a95550.xlsx) | LDG-160 | 14 | 10 | 2 | 3 | 2 | 8 | 1 | 0 |
-| 14 | [Subsidiary ledgers and cash position](ledgers-cash-position/UAT_LDG_ledgers-cash-position_0.1.0+cb9827a95550.xlsx) | LDG-146 | 10 | 7 | 5 | 5 | 0 | 2 | 1 | 2 |
-| 15 | [Import templates and batch edit](import-templates/UAT_LDG_import-templates_0.1.0+a06e212f8700.xlsx) | LDG-145 | 17 | 12 | 1 | 6 | 0 | 9 | 1 | 1 |
-| 16 | [Go-live and opening balances](go-live/UAT_LDG_go-live_0.1.0+cb9827a95550.xlsx) | LDG-143 | 14 | 10 | 0 | 12 | 0 | 1 | 0 | 1 |
-| 17 | [Print pack for the paper check](paper-check-pack/UAT_LDG_paper-check-pack_0.1.0+cb9827a95550.xlsx) | LDG-149 | 7 | 6 | 4 | 5 | 0 | 1 | 0 | 1 |
-| 18 | [Sentire Framework branding](framework-branding/UAT_LDG_framework-branding_0.1.0+4b25ccde6d8c.xlsx) | LDG-184 | 6 | 4 | 0 | 2 | 0 | 0 | 0 | 0 |
-| 19 | [Get to know Sentire Ledger checklist](get-to-know/UAT_LDG_get-to-know_0.1.0+a06e212f8700.xlsx) | LDG-153 | 10 | 7 | 0 | 8 | 0 | 1 | 0 | 1 |
-| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+efe2aa3591e9.xlsx) | LDG-153 | 7 | 4 | 0 | 6 | 0 | 1 | 0 | 0 |
-| | **Total** | | **259** | **160** | **19** | **84** | **34** | **100** | **38** | **16** |
+| 1 | [Company setup and modules](setup-company/UAT_LDG_setup-company_0.1.0+e014db15dbc5.xlsx) | LDG-163 | 10 | 2 | 1 | 8 | 1 | 1 | 0 | 0 |
+| 2 | [Paid in full now, credit card and counter views](paid-now-card-counter/UAT_LDG_paid-now-card-counter_0.1.0+e014db15dbc5.xlsx) | LDG-148 | 15 | 7 | 0 | 10 | 0 | 1 | 3 | 1 |
+| 3 | [Record an expense](record-expense/UAT_LDG_record-expense_0.1.0+e014db15dbc5.xlsx) | LDG-144 | 9 | 7 | 0 | 0 | 0 | 7 | 1 | 1 |
+| 4 | [Roles and permissions](roles-permissions/UAT_LDG_roles-permissions_0.1.0+e014db15dbc5.xlsx) | LDG-154 | 40 | 29 | 0 | 5 | 11 | 15 | 14 | 4 |
+| 5 | [Role homes, counter view and Help menu](role-homes/UAT_LDG_role-homes_0.1.0+e014db15dbc5.xlsx) | LDG-147 | 11 | 2 | 0 | 4 | 1 | 3 | 3 | 0 |
+| 6 | [Reports page](reports-page/UAT_LDG_reports-page_0.1.0+e014db15dbc5.xlsx) | LDG-155 | 12 | 7 | 1 | 6 | 1 | 3 | 3 | 0 |
+| 7 | [Sales and collections](sales-collections/UAT_LDG_sales-collections_0.1.0+e014db15dbc5.xlsx) | LDG-156 | 16 | 10 | 2 | 2 | 1 | 10 | 2 | 1 |
+| 8 | [Masters and stock](masters-stock/UAT_LDG_masters-stock_0.1.0+e014db15dbc5.xlsx) | LDG-161 | 11 | 7 | 0 | 0 | 2 | 6 | 4 | 1 |
+| 9 | [Purchases and payables](purchases-payables/UAT_LDG_purchases-payables_0.1.0+e014db15dbc5.xlsx) | LDG-157 | 14 | 7 | 2 | 0 | 2 | 9 | 2 | 1 |
+| 10 | [Approvals](approvals/UAT_LDG_approvals_0.1.0+e014db15dbc5.xlsx) | LDG-162 | 11 | 7 | 0 | 0 | 6 | 7 | 1 | 0 |
+| 11 | [Journals and periods](journals-periods/UAT_LDG_journals-periods_0.1.0+e014db15dbc5.xlsx) | LDG-158 | 8 | 4 | 0 | 3 | 2 | 3 | 1 | 0 |
+| 12 | [BIR returns](bir-returns/UAT_LDG_bir-returns_0.1.0+e014db15dbc5.xlsx) | LDG-159 | 19 | 11 | 1 | 1 | 5 | 12 | 1 | 1 |
+| 13 | [Books and audit](books-audit/UAT_LDG_books-audit_0.1.0+e014db15dbc5.xlsx) | LDG-160 | 14 | 10 | 2 | 3 | 2 | 8 | 1 | 0 |
+| 14 | [Subsidiary ledgers and cash position](ledgers-cash-position/UAT_LDG_ledgers-cash-position_0.1.0+e014db15dbc5.xlsx) | LDG-146 | 10 | 7 | 5 | 5 | 0 | 2 | 1 | 2 |
+| 15 | [Import templates and batch edit](import-templates/UAT_LDG_import-templates_0.1.0+e014db15dbc5.xlsx) | LDG-145 | 17 | 12 | 1 | 6 | 0 | 9 | 1 | 1 |
+| 16 | [Go-live and opening balances](go-live/UAT_LDG_go-live_0.1.0+e014db15dbc5.xlsx) | LDG-143 | 14 | 10 | 0 | 12 | 0 | 1 | 0 | 1 |
+| 17 | [Print pack for the paper check](paper-check-pack/UAT_LDG_paper-check-pack_0.1.0+e014db15dbc5.xlsx) | LDG-149 | 7 | 6 | 4 | 5 | 0 | 1 | 0 | 1 |
+| 18 | [Sentire Framework branding](framework-branding/UAT_LDG_framework-branding_0.1.0+e014db15dbc5.xlsx) | LDG-184 | 6 | 4 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 19 | [Get to know Sentire Ledger checklist](get-to-know/UAT_LDG_get-to-know_0.1.0+e014db15dbc5.xlsx) | LDG-153 | 10 | 7 | 0 | 8 | 0 | 1 | 0 | 1 |
+| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+e014db15dbc5.xlsx) | LDG-153 | 7 | 4 | 0 | 6 | 0 | 1 | 0 | 0 |
+| | **Total** | | **261** | **160** | **19** | **86** | **34** | **100** | **38** | **16** |
 
 Role columns count the cases that sign in as that account (in the Role column or in the steps).
 
@@ -42,6 +42,8 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-SU-006 | setup-company | P2 | Owner A | An industry preset sets the starting modules |
 | LDG-SU-007 | setup-company | P2 | Owner A | A switched-off module's page opened by URL goes Home with a notice |
 | LDG-SU-008 | setup-company | P3 | Owner A | The go-live checklist counts the users that have a role set, and not one without |
+| LDG-SU-009 | setup-company | P2 | Owner A | The Owner does not see the framework's admin areas |
+| LDG-SU-010 | setup-company | P3 | Owner A | No internal or upstream names on screen |
 | LDG-PN-001 | paid-now-card-counter | P2 | Owner A | Owner adds a walk-in customer, a withholding customer and a service item |
 | LDG-PN-002 | paid-now-card-counter | P2 | Owner A | Owner notes the starting numbers before the cash sale |
 | LDG-PN-003 | paid-now-card-counter | P1 | Staff A | The Staff user makes a sale paid in full now |
@@ -116,6 +118,7 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-RH-008 | role-homes | P2 | Accountant A | Help > Get help offers the tutorials and the page details |
 | LDG-RH-009 | role-homes | P3 | Owner A | The Help menu shows no framework items |
 | LDG-RH-010 | role-homes | P2 | Accounting Manager A | The Accounting Manager's home shows the whole business and the approvals |
+| LDG-RH-011 | role-homes | P3 | Accountant A | The Accountant opens the setup home without a permission error |
 | LDG-RE-001 | reports-page | P1 | Owner A | The Reports tile opens the Reports page |
 | LDG-RE-002 | reports-page | P2 | Owner A | The Sentire Ledger sidebar has Reports under Home |
 | LDG-RE-003 | reports-page | P1 | Owner A | The Owner sees every group |
@@ -143,6 +146,7 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-SL-013 | sales-collections | P1 | Owner A | HUMAN: the printed invoice carries the BIR details and nothing from the browser |
 | LDG-SL-014 | sales-collections | P2 | Owner A | A second print is marked as a reprint |
 | LDG-SL-015 | sales-collections | P1 | Accountant B | Company B's Accountant does not see Company A's sales |
+| LDG-SL-016 | sales-collections | P1 | Accountant A | HUMAN: the customer's 2307 is uploaded from the invoice it covers |
 | LDG-MS-001 | masters-stock | P1 | Accountant A | A TIN that is not 9 digits is refused |
 | LDG-MS-002 | masters-stock | P2 | Accountant A | An individual supplier needs last and first names |
 | LDG-MS-003 | masters-stock | P2 | Staff A | A VAT customer needs a TIN and address for the invoice |
@@ -165,6 +169,9 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-PU-009 | purchases-payables | P1 | Accountant A | HUMAN: printing locks the 2307 and sends it straight to the printer |
 | LDG-PU-010 | purchases-payables | P2 | Staff A | Staff cannot make a 2307 |
 | LDG-PU-011 | purchases-payables | P1 | Accountant B | Company B cannot open Company A's bill |
+| LDG-PU-012 | purchases-payables | P2 | Accountant A | Mark the 2307 issued to the supplier |
+| LDG-PU-013 | purchases-payables | P2 | Accountant A | HUMAN: the bill shows its 2307 and prints it |
+| LDG-PU-014 | purchases-payables | P2 | Accounting Manager A | A 2307 is corrected by cancel and amend |
 | LDG-AP-001 | approvals | P1 | Accountant A | The Accountant cannot set up a chain |
 | LDG-AP-002 | approvals | P1 | Accounting Manager A | The Accounting Manager sets up "Manager approves above an amount" for bills |
 | LDG-AP-003 | approvals | P1 | Accountant A | A bill above the amount cannot be submitted directly |
@@ -201,6 +208,8 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-BR-015 | bir-returns | P2 | Staff A | Staff opens a return read only |
 | LDG-BR-016 | bir-returns | P1 | Accountant B | Company B does not see Company A's returns |
 | LDG-BR-017 | bir-returns | P2 | Accountant A | The compliance calendar lists what is due |
+| LDG-BR-018 | bir-returns | P1 | Accountant A | The annual income tax return warns about a customer 2307 not yet received, and is not blocked by it |
+| LDG-BR-019 | bir-returns | P2 | Accountant A | HUMAN: the customers' 2307s download as one zip with the return |
 | LDG-BA-001 | books-audit | P1 | Accountant A | The General Ledger book balances |
 | LDG-BA-002 | books-audit | P1 | Accountant A | The Sales Journal ties to the Sales Register |
 | LDG-BA-003 | books-audit | P1 | Accountant A | The Purchase Journal ties to the Purchase Register |
@@ -241,6 +250,7 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-IM-014 | import-templates | P2 | Accountant A | Batch edit changes a valid field on all ticked records |
 | LDG-IM-015 | import-templates | P2 | Staff A | A Staff user cannot import suppliers |
 | LDG-IM-016 | import-templates | P1 | Accountant B | Company B's user cannot open Company D's opening entry by its link |
+| LDG-IM-017 | import-templates | P1 | Accountant A | TINs with or without dashes, with the branch inside, Excel's lost zeros, and the sample row left in |
 | LDG-GL-001 | go-live | P2 | Owner A | Owner sees what is missing before the go-live date is set |
 | LDG-GL-002 | go-live | P1 | Owner A | An opening entry is refused while the company has no go-live date |
 | LDG-GL-003 | go-live | P1 | Owner A | Owner sets the go-live date; the checklist then shows the cut-over day |
@@ -278,14 +288,6 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-GK-008 | get-to-know | P1 | Owner A | Another company's work does not tick this company's steps |
 | LDG-GK-009 | get-to-know | P1 | Owner A | Clicking a step's link does not tick it |
 | LDG-GK-010 | get-to-know | P1 | Accountant B | The other tenant sees only its own progress |
-| LDG-RH-011 | role-homes | P3 | Accountant A | The Accountant opens the setup home without a permission error |
-| LDG-SL-016 | sales-collections | P1 | Accountant A | HUMAN: the customer's 2307 is uploaded from the invoice it covers |
-| LDG-PU-012 | purchases-payables | P2 | Accountant A | Mark the 2307 issued to the supplier |
-| LDG-PU-013 | purchases-payables | P2 | Accountant A | HUMAN: the bill shows its 2307 and prints it |
-| LDG-PU-014 | purchases-payables | P2 | Accounting Manager A | A 2307 is corrected by cancel and amend |
-| LDG-BR-018 | bir-returns | P1 | Accountant A | The annual income tax return warns about a customer 2307 not yet received, and is not blocked by it |
-| LDG-BR-019 | bir-returns | P2 | Accountant A | HUMAN: the customers' 2307s download as one zip with the return |
-| LDG-IM-017 | import-templates | P1 | Accountant A | TINs with or without dashes, with the branch inside, Excel's lost zeros, and the sample row left in |
 | LDG-PS-001 | plan-and-settings | P1 | Owner A | The client does not see the provider's settings |
 | LDG-PS-002 | plan-and-settings | P2 | Owner A | The Owner sets the failed sign-ins limit on Security |
 | LDG-PS-003 | plan-and-settings | P2 | Owner A | Your plan shows Team and offers Change plan |
