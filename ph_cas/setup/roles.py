@@ -105,6 +105,39 @@ def extend_bootinfo(bootinfo):
     bootinfo.ph_cas_read_only = read_only
 
 
+# B101 (LDG-170, owner 30 Nov 2026): the Owner keeps System Manager (users, modules, settings), but
+# the framework's own admin areas show only to the provider (the Administrator and provider staff).
+SYSTEM_AREAS = {"Build", "Website", "Workflow", "Automation", "Integrations", "System"}
+
+
+def _system_area(entry) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    names = {entry.get("title"), entry.get("label"), entry.get("link_to"), entry.get("name")}
+    return bool(names & SYSTEM_AREAS)
+
+
+def hide_system_tools(bootinfo):
+    """extend_bootinfo: for everyone but the provider, no "System tools" tile on the apps screen
+    and no Build, Website, Workflow, Automation, Integrations or System on the rail. The Users and
+    Data areas the Owner works in stay."""
+    from ph_cas.hosting.tiers import is_provider
+
+    if frappe.session.user == "Guest" or is_provider():
+        return
+    for app in bootinfo.get("app_data") or []:
+        if app.get("app_name") == "frappe":
+            app["on_apps_screen"] = 0
+            if isinstance(app.get("dock"), list):
+                app["dock"] = [e for e in app["dock"] if not _system_area(e)]
+    dock = bootinfo.get("dock") or {}
+    if isinstance(dock, dict):
+        for app, entries in dock.items():
+            if isinstance(entries, list):
+                dock[app] = [e for e in entries if not _system_area(e)]
+    # their sidebars stay in the boot, so a page reached by its address still renders
+
+
 def _rename_old_profiles():
     """B79: Bookkeeper -> Accountant, Cashier -> Staff. The users who hold them follow."""
     for old, new in RENAMED.items():
