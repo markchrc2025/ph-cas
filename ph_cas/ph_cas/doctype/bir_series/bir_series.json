@@ -11,7 +11,7 @@
   {"fieldname": "document_type", "fieldtype": "Select", "label": "Document type", "options": "Sales Invoice\nCredit Note\nDebit Note\nCollection Receipt", "reqd": 1, "in_list_view": 1},
   {"fieldname": "column_break_1", "fieldtype": "Column Break"},
   {"fieldname": "prefix", "fieldtype": "Data", "label": "Prefix (printed before the number, may be empty)", "length": 10},
-  {"fieldname": "digits", "fieldtype": "Int", "label": "Digits", "default": "8", "read_only": 1, "description": "Decision D4: 8 digits, continuous, no yearly reset."},
+  {"fieldname": "digits", "fieldtype": "Int", "label": "Digits", "default": "8", "read_only": 1, "description": "8 digits, continuous, no yearly reset."},
   {"fieldname": "section_registration", "fieldtype": "Section Break", "label": "Registered range (from the Acknowledgment Certificate)"},
   {"fieldname": "range_start", "fieldtype": "Int", "label": "Range start", "reqd": 1, "default": "1"},
   {"fieldname": "range_end", "fieldtype": "Int", "label": "Range end", "reqd": 1, "default": "99999999"},

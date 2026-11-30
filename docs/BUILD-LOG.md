@@ -10,6 +10,15 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B101 System tools for the provider only (30 Nov 2026)
+- LDG-170 (owner 30 Nov): the Owner keeps System Manager (users, modules, settings), but for everyone except the provider (the Administrator and provider staff) the "System tools" tile leaves the apps screen and Build, Website, Workflow, Automation, Integrations and System leave the rail (roles.hide_system_tools). Users and Data stay. The areas are hidden, not locked: an address typed by hand still opens for a System Manager.
+- Tests: +2 (test_b101_system_tools).
+
+## B100 Names and the BIR return menu (30 Nov 2026)
+- LDG-169: no internal or upstream names on screen. BIR Series and Sentire Ledger Settings help no longer cite design decisions (D4, D9); the Item, Customer, Supplier, Lower Deduction Certificate and Employee Group texts that named ERPNext or the Indian TDS/TCS read in Philippine terms (translations/en.csv); Help > Your plan lists the modules by name (Selling, CRM), not by key.
+- LDG-191: on a BIR return, Refresh from books, Preview, Attach BIR confirmation and Open amendment sit under one "Return" menu beside "BIR files" and "Files", so Save and Submit stay on screen at 1366 px. The UAT steps name the menus.
+- Tests: +4 (test_b100_names_and_return_menu).
+
 ## B99 Fix from UAT retest 8 (29 Nov 2026)
 - LDG-253 (PS-003): B98 made Change plan a button, which lost the link look (plain dark text). It is link-coloured and underlined again; it still opens Change plan on the first click.
 - Tests: test_b98_retest7 checks the link style.

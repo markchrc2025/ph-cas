@@ -25,7 +25,7 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 | 17 | [Print pack for the paper check](paper-check-pack/UAT_LDG_paper-check-pack_0.1.0+cb9827a95550.xlsx) | LDG-149 | 7 | 6 | 4 | 5 | 0 | 1 | 0 | 1 |
 | 18 | [Sentire Framework branding](framework-branding/UAT_LDG_framework-branding_0.1.0+4b25ccde6d8c.xlsx) | LDG-184 | 6 | 4 | 0 | 2 | 0 | 0 | 0 | 0 |
 | 19 | [Get to know Sentire Ledger checklist](get-to-know/UAT_LDG_get-to-know_0.1.0+a06e212f8700.xlsx) | LDG-153 | 10 | 7 | 0 | 8 | 0 | 1 | 0 | 1 |
-| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+886a9f4c8145.xlsx) | LDG-153 | 7 | 4 | 0 | 6 | 0 | 1 | 0 | 0 |
+| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+efe2aa3591e9.xlsx) | LDG-153 | 7 | 4 | 0 | 6 | 0 | 1 | 0 | 0 |
 | | **Total** | | **259** | **160** | **19** | **84** | **34** | **100** | **38** | **16** |
 
 Role columns count the cases that sign in as that account (in the Role column or in the steps).

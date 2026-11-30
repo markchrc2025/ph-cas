@@ -226,7 +226,13 @@ def my_plan() -> dict:
         lim = u[key]
         rows.append({"label": label, "used": used, "limit": lim or None, "near": bool(lim and used >= 0.8 * lim)})
     status = check_subscription_status()
-    return {"tier": u["tier"], "note": _(TIER_NOTES.get(u["tier"], "")), "rows": rows, "modules_on": u.get("modules_on") or [],
+    from ph_cas.modules.api import catalogue
+
+    # B100 (LDG-169): Your plan shows the modules by their names (Selling, CRM), not their keys
+    labels = {m["key"]: _(m.get("label") or m["key"]) for m in catalogue()}
+    modules_on = u.get("modules_on") or []
+    return {"tier": u["tier"], "note": _(TIER_NOTES.get(u["tier"], "")), "rows": rows, "modules_on": modules_on,
+            "modules_on_labels": [labels.get(k, k) for k in modules_on],
             "subscription_until": u.get("subscription_until"), "pilot_until": u.get("pilot_until"),
             "expired": status["expired"], "pilot_ended": status["pilot_ended"],
             "provider": provider_name(), "support_email": support_email()}

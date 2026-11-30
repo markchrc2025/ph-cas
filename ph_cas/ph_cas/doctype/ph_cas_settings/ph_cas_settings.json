@@ -46,7 +46,7 @@
    "fieldtype": "Data",
    "label": "Product name (as registered with the BIR)",
    "default": "PH CAS",
-   "description": "Printed in the header of every book, report and export. Decision D9."
+   "description": "Printed in the header of every book, report and export."
   },
   {
    "fieldname": "security_section",
