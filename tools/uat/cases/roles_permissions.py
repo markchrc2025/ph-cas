@@ -187,7 +187,7 @@ CASES = [
          ["Submitted", "Stock Balance: Balance Qty 8; Balance Value 160.00 (8 x 20.00)"], "P2", "LDG-RP-031", "IRREVERSIBLE: posts a stock count"),
     # ---- BIR ------------------------------------------------------------------------------------
     case("LDG-RP-034", "PH Tax Return", I, "The Accountant prepares a return; Staff cannot", "Accountant A", "None",
-         ["Sentire Ledger > Tax returns > BIR Returns > + Add", "Company " + CO + "; Form 2550Q; the quarter before T's quarter; Save", "Click Refresh from books",
+         ["Sentire Ledger > Tax returns > BIR Returns > + Add", "Company " + CO + "; Form 2550Q; the quarter before T's quarter; Save", "Click Return > Refresh from books",
           "Signed in as Staff A, open " + URL + "/desk/ph-tax-return/new; same values; Save"],
          "None",
          ["Accountant A: saved; the alert \"<n> figures taken from the books\"", "Staff A: " + refused("PH Tax Return")], "P1", "", "Creates a draft return"),
