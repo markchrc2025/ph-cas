@@ -7,10 +7,12 @@ frappe.ui.form.on("PH Tax Return", {
 		frm.page.clear_actions_menu && frm.page.clear_inner_toolbar();
 		if (frm.is_new()) return;
 		const filed = frm.doc.docstatus === 1;
+		// B100 (LDG-191): the return's own actions sit under one "Return" menu, beside "BIR files" and
+		// "Files", so Save and Submit stay on screen at 1366 px
 		if (!filed) {
 			frm.add_custom_button(__("Refresh from books"), () => call(frm, "refresh_from_books", null, (r) => {
 				frappe.show_alert({ message: __("{0} figures taken from the books", [r.figures]), indicator: "green" });
-			}));
+			}), __("Return"));
 			if ((frm.doc.__onload || {}).ebir_export) {
 				frm.add_custom_button(__("Export for eBIRForms"), () => call(frm, "export_for_ebirforms", null, (url) => window.open(url)), __("BIR files"));
 			}
@@ -47,10 +49,10 @@ frappe.ui.form.on("PH Tax Return", {
 			);
 		}
 		frm.add_custom_button(filed ? __("Clear copy (as filed)") : __("Preview (DRAFT)"), () =>
-			call(frm, "preview", null, (url) => url && window.open(url))
+			call(frm, "preview", null, (url) => url && window.open(url)), __("Return")
 		);
 		if (!filed && !frm.doc.confirmation) {
-			frm.add_custom_button(__("Attach BIR confirmation"), () => attach_confirmation(frm));
+			frm.add_custom_button(__("Attach BIR confirmation"), () => attach_confirmation(frm), __("Return"));
 		}
 		if (filed && !frm.doc.amended_by && can_file()) {
 			frm.add_custom_button(__("Open amendment"), () =>
@@ -58,7 +60,7 @@ frappe.ui.form.on("PH Tax Return", {
 					{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason for the amendment"), reqd: 1 },
 					(v) => call(frm, "open_amendment", { reason: v.reason }, (name) => frappe.set_route("Form", "PH Tax Return", name)),
 					__("Open an amendment of this filed return")
-				)
+				), __("Return")
 			);
 		}
 		if (frm.doc.export_file) frm.add_custom_button(__("eBIRForms file"), () => window.open(frm.doc.export_file), __("Files"));

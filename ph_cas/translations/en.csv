@@ -9,3 +9,9 @@ PH CAS Settings,Sentire Ledger Settings
 PH Approval Chain,Approval Chain
 PH 2307 Issued,2307 Issued
 PH Tax Return,BIR Return
+ERPNext will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.,Sentire Ledger keeps a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.
+TDS/TCS is calculated at the rate defined here on every payment from this customer.,Creditable withholding tax is computed at this category's rate on payments from this customer.
+TDS / withholding tax category applied when paying this supplier,Expanded withholding tax category applied when paying this supplier
+Rate Of TDS As Per Certificate,Withholding rate per certificate
+ERPNext User ID,User ID
+Get to know PH CAS,Get to know Sentire Ledger
