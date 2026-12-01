@@ -127,4 +127,6 @@ def attachments_zip(company: str, start, end) -> tuple[str, bytes]:
                 z.writestr(fname, f.get_content())
             index.append(f'{r.name},"{r.customer}",{r.quarter},{flt(r.total_tax, 2):.2f},{fname}')
         z.writestr("00_INDEX.csv", "\r\n".join(index) + "\r\n")
-    return f"2307s_received_{company.replace(' ', '_')}_{start}_{end}.zip", buf.getvalue()
+    from ph_cas.filenames import file_stem
+
+    return f"2307s_received_{file_stem(company)}_{start}_{end}.zip", buf.getvalue()

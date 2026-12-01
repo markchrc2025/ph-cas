@@ -20,3 +20,31 @@ frappe.ui.form.on("*", {
 		}
 	},
 });
+
+// B102 (full UAT rerun): a page the role may not open says which document it is and leads back to
+// Sentire Ledger, instead of a generic "not permitted to view this page".
+(function () {
+	const base = frappe.show_not_permitted;
+	frappe.show_not_permitted = function (page_name) {
+		try {
+			const route = frappe.get_route() || [];
+			let what = "";
+			if (["List", "Form", "Tree", "Report"].includes(route[0]) && route[1]) what = __(route[1]);
+			else if (page_name && page_name !== frappe.get_route_str()) what = page_name;
+			else {
+				const seg = (window.location.pathname.split("/").filter(Boolean).pop() || "").replace(/-/g, " ");
+				what = seg ? __(seg.replace(/\b\w/g, (c) => c.toUpperCase())) : "";
+			}
+			const msg = what
+				? __("Your role cannot open {0}. Ask an Accounting Manager or the Owner if you need it.", [frappe.utils.escape_html(what)])
+				: __("Your role cannot open this page. Ask an Accounting Manager or the Owner if you need it.");
+			frappe.show_message_page({
+				page_name: page_name || frappe.get_route_str(),
+				message: msg,
+				img: "/assets/frappe/images/ui/bubble-tea-sorry.svg",
+			});
+		} catch (e) {
+			base && base(page_name);
+		}
+	};
+})();

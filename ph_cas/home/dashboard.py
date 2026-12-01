@@ -232,9 +232,9 @@ def _onboarding(company: str | None = None) -> dict | None:
                 "video_length": on_server.get(videos.get(s.name)),
             }
         )
-    if steps and all(s["done"] for s in steps):
-        return None
-    return {"title": doc.title, "steps": steps, "done": sum(1 for s in steps if s["done"]), "total": len(steps)}
+    # B102 (LDG-257): when every step is done the card stays, reading "All done", until dismissed
+    done = sum(1 for s in steps if s["done"])
+    return {"title": doc.title, "steps": steps, "done": done, "total": len(steps), "all_done": bool(steps) and done == len(steps)}
 
 
 def _greeting(now=None) -> str:

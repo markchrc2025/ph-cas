@@ -10,6 +10,14 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B102 Fixes from the full UAT rerun (1 Dec 2026)
+- LDG-254 (SU-009): the framework app's rail is an allow list for client users: only Users, Email and Data, labelled "Users and data". Studio, Flow, Printing, Contacts and Geo are gone with the B101 six; Help has no System Health or Frappe Support; the Flow chat launcher is stripped from client pages (after_request); Studio and Flow doctypes leave the client's menus. The provider keeps everything.
+- LDG-257 (GK-005): download names take a clean company stem (registration_pack_UAT_Bagong_Bukas_Corp.zip, not "..zip"; also the e-books and 2307s zips). The Get to know card stays when every step is done and reads "All done" until dismissed.
+- LDG-256 (RP-007): expected result changed to Not found or Not Permitted for every client role, as PS-001 (owner-approved 1 Dec 2026). No app change.
+- Observations approved 1 Dec 2026: a posted Journal Entry reads "Submitted" (not its voucher type); the go-live checklist words its lines as opening figures; a refused page names the document and points to an Accounting Manager or the Owner; the print pack for the paper check shows a progress dialog and its refusal is a message (button only for the roles that may use it); typing an Item Code no longer fills Item Name; the Get to know links open the form for the company chosen on Home; GK-002 test data gives Company D's manual invoice number.
+- Checked, not changed: the clipboard write seen on loose-leaf Submit does not come from Ledger code (no clipboard call in the dialog); it is the framework's.
+- Tests: +6 (test_b102_fullrun_fixes); test_b101_system_tools extended (+1).
+
 ## B101 System tools for the provider only (30 Nov 2026)
 - LDG-170 (owner 30 Nov): the Owner keeps System Manager (users, modules, settings), but for everyone except the provider (the Administrator and provider staff) the "System tools" tile leaves the apps screen and Build, Website, Workflow, Automation, Integrations and System leave the rail (roles.hide_system_tools). Users and Data stay. The areas are hidden, not locked: an address typed by hand still opens for a System Manager.
 - Tests: +2 (test_b101_system_tools).

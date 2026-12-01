@@ -20,6 +20,7 @@ The full matrix, as UAT checks it, is docs/uat/ROLE_MATRIX.md.
 """
 
 import frappe
+from frappe import _
 
 OWNER = "Owner"
 ACCOUNTING_MANAGER = "Accounting Manager"
@@ -107,35 +108,79 @@ def extend_bootinfo(bootinfo):
 
 # B101 (LDG-170, owner 30 Nov 2026): the Owner keeps System Manager (users, modules, settings), but
 # the framework's own admin areas show only to the provider (the Administrator and provider staff).
-SYSTEM_AREAS = {"Build", "Website", "Workflow", "Automation", "Integrations", "System"}
+# B102 (LDG-254): the framework app's rail is an allow list, not a deny list, so areas the framework
+# adds later (Studio, Flow) stay hidden too; its label is not "System tools"; no System Health in
+# Help; no Flow chat launcher; the Studio and Flow doctypes leave the client's menus.
+SYSTEM_AREAS = {"Build", "Website", "Workflow", "Automation", "Integrations", "System", "Studio", "Flow"}
+CLIENT_FRAMEWORK_AREAS = {"Users", "Email", "Data"}
+CLIENT_FRAMEWORK_TITLE = "Users and data"
+PROVIDER_ONLY_PREFIXES = ("Studio ", "Flow ")
+PROVIDER_ONLY_HELP = {"System Health", "Frappe Support"}
+
+
+def _names(entry) -> set:
+    if not isinstance(entry, dict):
+        return set()
+    return {entry.get("title"), entry.get("label"), entry.get("link_to"), entry.get("name")} - {None}
 
 
 def _system_area(entry) -> bool:
-    if not isinstance(entry, dict):
-        return False
-    names = {entry.get("title"), entry.get("label"), entry.get("link_to"), entry.get("name")}
-    return bool(names & SYSTEM_AREAS)
+    return bool(_names(entry) & SYSTEM_AREAS)
+
+
+def _client_area(entry) -> bool:
+    return bool(_names(entry) & CLIENT_FRAMEWORK_AREAS)
+
+
+def _provider() -> bool:
+    from ph_cas.hosting.tiers import is_provider
+
+    return frappe.session.user == "Guest" or is_provider()
 
 
 def hide_system_tools(bootinfo):
-    """extend_bootinfo: for everyone but the provider, no "System tools" tile on the apps screen
-    and no Build, Website, Workflow, Automation, Integrations or System on the rail. The Users and
-    Data areas the Owner works in stay."""
-    from ph_cas.hosting.tiers import is_provider
-
-    if frappe.session.user == "Guest" or is_provider():
+    """extend_bootinfo: for everyone but the provider, the framework app is off the apps screen,
+    its rail shows only Users, Email and Data under the label "Users and data", other apps' rails
+    lose the system areas, Help has no System Health, and Studio and Flow are not offered."""
+    if _provider():
         return
     for app in bootinfo.get("app_data") or []:
         if app.get("app_name") == "frappe":
             app["on_apps_screen"] = 0
+            app["app_title"] = _(CLIENT_FRAMEWORK_TITLE)
             if isinstance(app.get("dock"), list):
-                app["dock"] = [e for e in app["dock"] if not _system_area(e)]
+                app["dock"] = [e for e in app["dock"] if _client_area(e)]
     dock = bootinfo.get("dock") or {}
     if isinstance(dock, dict):
         for app, entries in dock.items():
             if isinstance(entries, list):
-                dock[app] = [e for e in entries if not _system_area(e)]
+                keep = _client_area if app == "frappe" else (lambda e: not _system_area(e))
+                dock[app] = [e for e in entries if keep(e)]
+    nav = bootinfo.get("navbar_settings")
+    help_items = nav.get("help_dropdown") if nav else None
+    if isinstance(help_items, list):
+        nav["help_dropdown"] = [i for i in help_items if (i.get("item_label") if isinstance(i, dict) else getattr(i, "item_label", None)) not in PROVIDER_ONLY_HELP]
+    user = bootinfo.get("user") or {}
+    for key in ("can_read", "can_create", "can_write", "can_search", "can_get_report", "can_select"):
+        if isinstance(user.get(key), list):
+            user[key] = [d for d in user[key] if not str(d).startswith(PROVIDER_ONLY_PREFIXES)]
     # their sidebars stay in the boot, so a page reached by its address still renders
+
+
+def strip_flow_launcher(response=None, request=None):
+    """after_request: the framework adds the Flow chat launcher to the pages of anyone who may read
+    Flow Session (every System Manager). Only the provider keeps it."""
+    try:
+        if response is None or getattr(response, "mimetype", "") != "text/html" or _provider():
+            return
+        html = response.get_data(as_text=True)
+        if "flow_launcher.bundle" not in html:
+            return
+        import re
+
+        response.set_data(re.sub(r'<script[^>]*flow_launcher\.bundle[^>]*></script>', "", html))
+    except Exception:
+        pass
 
 
 def _rename_old_profiles():
