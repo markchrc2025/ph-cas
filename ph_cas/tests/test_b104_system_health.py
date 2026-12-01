@@ -36,7 +36,11 @@ class TestB104(IntegrationTestCase):
         frappe.cache.hdel("bootinfo", email)
         if not hasattr(frappe.local, "request"):
             frappe.local.request = None  # frappe.sessions.get reads it; tests run outside a request
-        b = get()  # the boot the page receives, after the framework's own last changes
+        from unittest import mock
+
+        # the CI bench has no built assets; the asset lists are not what this test is about
+        with mock.patch("frappe.sessions.get_ui_islands", return_value={}), mock.patch("frappe.sessions.get_assets_json", return_value={}):
+            b = get()  # the boot the page receives, after the framework's own last changes
         self.assertFalse(b.ph_cas_user["provider_staff"])
 
     def test_client_owner_cannot_open_system_health(self):
