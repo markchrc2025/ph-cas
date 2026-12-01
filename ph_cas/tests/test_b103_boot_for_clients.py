@@ -24,7 +24,10 @@ class TestB103(IntegrationTestCase):
 
         frappe.set_user(email)
         frappe.local.boot = None
-        return get_bootinfo()  # runs every extend_bootinfo hook, as a page load does
+        b = get_bootinfo()
+        for hook in frappe.get_hooks("extend_bootinfo"):  # as frappe.sessions.get does on a page load
+            frappe.get_attr(hook)(bootinfo=b)
+        return b
 
     def test_owner_boot_builds(self):
         b = self._boot(_user("b103.owner@example.test", R.PROFILES[R.OWNER]))

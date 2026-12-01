@@ -178,6 +178,8 @@ def check_pages() -> list[dict]:
             frappe.set_user(a["email"])
             frappe.local.boot = None
             b = get_bootinfo()
+            for hook in frappe.get_hooks("extend_bootinfo"):  # as frappe.sessions.get does on a page load
+                frappe.get_attr(hook)(bootinfo=b)
             row["loads"] = True
             help_items = (b.get("navbar_settings") or {}).get("help_dropdown") or []
             row["help"] = [i.get("item_label") if hasattr(i, "get") else getattr(i, "item_label", None) for i in help_items]
