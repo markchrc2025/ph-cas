@@ -152,7 +152,7 @@ def hide_system_tools(bootinfo):
             return
     except Exception:
         return
-    for part in (_hide_apps, _hide_docks, _hide_help, _hide_doctypes):
+    for part in (_hide_apps, _hide_docks, _hide_doctypes):
         try:
             part(bootinfo)
         except Exception:
@@ -199,17 +199,6 @@ def _hide_docks(bootinfo):
     bootinfo["dock"] = dock
 
 
-def _hide_help(bootinfo):
-    nav = bootinfo.get("navbar_settings")
-    if not nav:
-        return
-    nav = _plain(nav)
-    items = nav.get("help_dropdown") if isinstance(nav, dict) else None
-    if isinstance(items, list):
-        nav["help_dropdown"] = [i for i in items if _get(i, "item_label") not in PROVIDER_ONLY_HELP]
-    bootinfo["navbar_settings"] = nav
-
-
 def _hide_doctypes(bootinfo):
     user = bootinfo.get("user")
     if not hasattr(user, "get"):
@@ -218,6 +207,14 @@ def _hide_doctypes(bootinfo):
         if isinstance(user.get(key), list):
             user[key] = [d for d in user[key] if not str(d).startswith(PROVIDER_ONLY_PREFIXES)]
     # their sidebars stay in the boot, so a page reached by its address still renders
+
+
+def system_health_permission(doc=None, ptype=None, user=None):
+    """has_permission (B104, LDG-259): the System Health Report is the provider's, even for a client
+    Owner who holds System Manager."""
+    from ph_cas.hosting.tiers import is_provider
+
+    return None if is_provider(user or frappe.session.user) else False
 
 
 def strip_flow_launcher(response=None, request=None):

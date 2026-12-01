@@ -157,9 +157,11 @@ def redirect_staging_mail(doc, method=None):
 
 @frappe.whitelist()
 def check_pages() -> list[dict]:
-    """Definition of Ready, past sign-in (B103, LDG-258): builds the desk boot as each UAT account,
-    as the first page after sign-in does, and reports whether it loads. Staging only."""
-    from frappe.boot import get_bootinfo
+    """Definition of Ready, past sign-in (B103 LDG-258, B104 LDG-259): builds, as each UAT account,
+    the same boot the first page after sign-in receives (frappe.sessions.get, which runs the boot
+    hooks and then puts the framework's own Navbar Settings back), and reports whether it loads and
+    the Help items the page shows: rows not hidden whose condition holds. Staging only."""
+    from frappe.sessions import get as session_boot
 
     from ph_cas.qa.api import require_staging
 
@@ -170,25 +172,37 @@ def check_pages() -> list[dict]:
     for a in accounts():
         row = {"user": a["email"]}
         if not frappe.db.exists("User", a["email"]):
-            row["loads"] = False
-            row["error"] = "no such user"
-            out.append(row)
+            out.append({**row, "loads": False, "error": "no such user"})
             continue
         try:
             frappe.set_user(a["email"])
-            frappe.local.boot = None
-            b = get_bootinfo()
-            for hook in frappe.get_hooks("extend_bootinfo"):  # as frappe.sessions.get does on a page load
-                frappe.get_attr(hook)(bootinfo=b)
+            frappe.cache.hdel("bootinfo", a["email"])
+            if not hasattr(frappe.local, "request"):
+                frappe.local.request = None
+            b = session_boot()
             row["loads"] = True
-            help_items = (b.get("navbar_settings") or {}).get("help_dropdown") or []
-            row["help"] = [i.get("item_label") if hasattr(i, "get") else getattr(i, "item_label", None) for i in help_items]
+            provider = bool((b.get("ph_cas_user") or {}).get("provider_staff"))
+            nav = b.get("navbar_settings")
+            items = (nav.get("help_dropdown") if nav else None) or []
+            shown = []
+            for i in items:
+                g = (lambda k: i.get(k)) if hasattr(i, "get") else (lambda k: getattr(i, k, None))
+                if g("hidden"):
+                    continue
+                cond = (g("condition") or "").strip()
+                if cond and "ph_cas_user" in cond and not provider:
+                    continue
+                shown.append(g("item_label"))
+            row["help_shown"] = shown
             fw = [x for x in (b.get("app_data") or []) if isinstance(x, dict) and x.get("app_name") == "frappe"]
             row["framework_rail"] = [e.get("title") for e in (fw[0].get("dock") or [])] if fw else []
+            row["system_health_allowed"] = frappe.has_permission("System Health Report", "read", user=a["email"]) and \
+                not (frappe.get_hooks("has_permission").get("System Health Report") and frappe.get_attr(frappe.get_hooks("has_permission")["System Health Report"][-1])(user=a["email"]) is False)
         except Exception as e:
             row["loads"] = False
             row["error"] = f"{type(e).__name__}: {e}"
         finally:
             frappe.set_user(me)
+            frappe.cache.hdel("bootinfo", a["email"])
         out.append(row)
     return out

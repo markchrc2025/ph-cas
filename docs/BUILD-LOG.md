@@ -10,6 +10,12 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B104 System Health for the provider only (1 Dec 2026)
+- LDG-259 (High, retest 10 second run): the framework puts its own Navbar Settings back into the boot after every boot hook (frappe.sessions.get), so B102 to B103's Help filter never reached the page. The System Health row now carries a display condition (provider only) that the framework itself evaluates when it draws Help; the System Health Report refuses every client (has_permission), so the address does not open either. The unused boot filter is removed.
+- The pre-handover check ph_cas.qa.uat.check_pages now builds the boot through frappe.sessions.get, as the page does, and reports the Help items the page shows and whether System Health may be opened.
+- A page the role may not open ("No permission for Page", for example Sentire Ledger Settings) now names the page in plain words.
+- Tests: +3 (test_b104_system_health); B101 and B103 tests adjusted.
+
 ## B103 Client pages load again (1 Dec 2026)
 - LDG-258 (Critical, retest 10): B102's hide_system_tools changed Navbar Settings in place, a Document that refuses item assignment, so every page after sign-in gave Server Error 500 for client users. Each part of the boot it changes is now copied and put back as a plain value (no cached object is touched), each part runs on its own, and any error is logged and leaves the boot as it was.
 - Tests: +4 (test_b103_boot_for_clients), building the whole boot as Owner, Staff and Accountant, as a page load does.
