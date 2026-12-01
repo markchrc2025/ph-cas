@@ -10,6 +10,10 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B103 Client pages load again (1 Dec 2026)
+- LDG-258 (Critical, retest 10): B102's hide_system_tools changed Navbar Settings in place, a Document that refuses item assignment, so every page after sign-in gave Server Error 500 for client users. Each part of the boot it changes is now copied and put back as a plain value (no cached object is touched), each part runs on its own, and any error is logged and leaves the boot as it was.
+- Tests: +4 (test_b103_boot_for_clients), building the whole boot as Owner, Staff and Accountant, as a page load does.
+
 ## B102 Fixes from the full UAT rerun (1 Dec 2026)
 - LDG-254 (SU-009): the framework app's rail is an allow list for client users: only Users, Email and Data, labelled "Users and data". Studio, Flow, Printing, Contacts and Geo are gone with the B101 six; Help has no System Health or Frappe Support; the Flow chat launcher is stripped from client pages (after_request); Studio and Flow doctypes leave the client's menus. The provider keeps everything.
 - LDG-257 (GK-005): download names take a clean company stem (registration_pack_UAT_Bagong_Bukas_Corp.zip, not "..zip"; also the e-books and 2307s zips). The Get to know card stays when every step is done and reads "All done" until dismissed.
