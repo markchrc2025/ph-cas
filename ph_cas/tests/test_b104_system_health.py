@@ -34,6 +34,8 @@ class TestB104(IntegrationTestCase):
         email = _owner()
         frappe.set_user(email)
         frappe.cache.hdel("bootinfo", email)
+        if not hasattr(frappe.local, "request"):
+            frappe.local.request = None  # frappe.sessions.get reads it; tests run outside a request
         b = get()  # the boot the page receives, after the framework's own last changes
         self.assertFalse(b.ph_cas_user["provider_staff"])
 

@@ -177,6 +177,8 @@ def check_pages() -> list[dict]:
         try:
             frappe.set_user(a["email"])
             frappe.cache.hdel("bootinfo", a["email"])
+            if not hasattr(frappe.local, "request"):
+                frappe.local.request = None
             b = session_boot()
             row["loads"] = True
             provider = bool((b.get("ph_cas_user") or {}).get("provider_staff"))
