@@ -85,7 +85,7 @@ CASES = [
      "Role": "Owner A", "Preconditions": "LDG-GL-006 and LDG-GL-007 done",
      "Test Steps": f"1. Company > {CO} > Sentire Ledger menu > Go-live checklist",
      "Test Data": "None",
-     "Expected Result": "1. \"Opening account balances\" ✓ with \"1 opening entr(ies); debits 181,000.00 = credits 181,000.00\"\n2. \"Open invoices and bills from the old books\" ✓ with \"1 customer(s), 1 supplier(s) with opening balances\"\n3. \"Opening stock\" ✓ with \"Opening stock count posted; inventory account 25,000.00\"\n4. No ✗ remains",
+     "Expected Result": "1. \"Opening account balances\" ✓ with \"1 opening entr(ies); debits 181,000.00 = credits 181,000.00\"\n2. \"Open invoices and bills from the old books\" ✓ with \"1 customer(s), 1 supplier(s) in the opening entry\"\n3. \"Opening stock\" ✓ with \"Opening stock count posted; opening inventory 25,000.00\"\n4. No ✗ remains",
      "Priority": "P1", "Depends On": "LDG-GL-006, LDG-GL-007", "Side Effects": "None"},
     {"Case ID": "LDG-GL-012", "Module": "Trial Balance", "Linked Issue": "LDG-134",
      "Test Scenario": "The trial balance on the cut-over day balances",

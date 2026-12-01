@@ -11,9 +11,10 @@ after_migrate = "ph_cas.setup.install.after_migrate"
 
 before_tests = "ph_cas.tests.setup.before_tests"
 
-doctype_js = {"Company": "public/js/company.js", "Sales Invoice": "public/js/sales_invoice.js", "Payment Entry": "public/js/payment_entry.js", "PH Tutorial Video": "public/js/tutorial_video.js", "PH Modules": "public/js/ph_modules.js", "User": "public/js/user.js"}
+doctype_js = {"Company": "public/js/company.js", "Sales Invoice": "public/js/sales_invoice.js", "Payment Entry": "public/js/payment_entry.js", "PH Tutorial Video": "public/js/tutorial_video.js", "PH Modules": "public/js/ph_modules.js", "User": "public/js/user.js", "Item": "public/js/item.js"}
 doctype_list_js = {"PH Tutorial Video": "public/js/tutorial_video_list.js", "Purchase Invoice": "public/js/purchase_invoice_list.js",
-                   "Customer": "public/js/customer_list.js", "Supplier": "public/js/supplier_list.js", "Item": "public/js/item_list.js"}
+                   "Customer": "public/js/customer_list.js", "Supplier": "public/js/supplier_list.js", "Item": "public/js/item_list.js",
+                   "Journal Entry": "public/js/journal_entry_list.js"}
 
 # B38 branding: the product, never the framework, is what users see (ph_cas.branding)
 app_logo_url = "/assets/ph_cas/images/logo.svg"
@@ -33,6 +34,9 @@ _V = _build_tag()
 app_include_js = [f"{p}?v={_V}" for p in ["/assets/ph_cas/js/branding.js", "/assets/ph_cas/js/approvals.js", "/assets/ph_cas/js/tutorials.js", "/assets/ph_cas/js/modules.js", "/assets/ph_cas/js/expense.js", "/assets/ph_cas/js/imports.js", "/assets/ph_cas/js/help.js", "/assets/ph_cas/js/counter.js", "/assets/ph_cas/js/no_rights.js", "/assets/ph_cas/js/tree_fix.js", "/assets/ph_cas/js/bir2307.js", "/assets/ph_cas/js/read_only.js"]]
 app_include_css = [f"/assets/ph_cas/css/sentire.css?v={_V}"]
 boot_session = "ph_cas.branding.boot_session"
+# B102 (LDG-254): no Flow chat launcher on the pages of client users
+after_request = ["ph_cas.setup.roles.strip_flow_launcher"]
+
 extend_bootinfo = ["ph_cas.branding.extend_bootinfo", "ph_cas.tutorials.api.extend_bootinfo", "ph_cas.modules.api.extend_bootinfo", "ph_cas.setup.roles.extend_bootinfo", "ph_cas.setup.roles.hide_system_tools", "ph_cas.approvals.chains.extend_bootinfo"]
 update_website_context = "ph_cas.branding.website_context"
 website_context = {

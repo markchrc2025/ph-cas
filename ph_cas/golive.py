@@ -140,7 +140,7 @@ def go_live_checklist(company: str) -> list[dict]:
                                    where j.company = %s and j.docstatus = 1 and j.is_opening = 'Yes' and ifnull(a.party, '') != '' group by a.party_type""", company)
         counts = {p: n for p, n in parties}
         out.append(_item("open_items", _("Open invoices and bills from the old books"), "done" if counts else "optional",
-                         _("{0} customer(s), {1} supplier(s) with opening balances").format(counts.get("Customer", 0), counts.get("Supplier", 0)) if counts
+                         _("{0} customer(s), {1} supplier(s) in the opening entry").format(counts.get("Customer", 0), counts.get("Supplier", 0)) if counts
                          else _("Party rows on Debtors and Creditors in the opening Journal Entry"), "/app/journal-entry/new"))
 
         stocked = frappe.db.exists("Item", {"is_stock_item": 1, "disabled": 0})
@@ -153,7 +153,7 @@ def go_live_checklist(company: str) -> list[dict]:
 
                 inv = book_value(company, inventory_account(company), day)
                 done = frappe.db.exists("Stock Reconciliation", {"company": company, "docstatus": 1, "purpose": OPENING_PURPOSE}) and inv
-                detail = _("Opening stock count posted; inventory account {0:,.2f}").format(inv) if done else _(
+                detail = _("Opening stock count posted; opening inventory {0:,.2f}").format(inv) if done else _(
                     "Post an opening stock count dated {0}, and put its value on the inventory account in the opening Journal Entry").format(frappe.format(day, "Date"))
             out.append(_item("stock", _("Opening stock"), "done" if done else "missing", detail, "/app/stock-reconciliation/new"))
     return out

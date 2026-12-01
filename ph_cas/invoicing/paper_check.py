@@ -164,7 +164,9 @@ def build(company: str) -> tuple[bytes, list]:
 
 @frappe.whitelist()
 def download(company: str):
-    frappe.only_for(("System Manager", "Accounting Manager"))
+    # B102: a refusal names what was refused
+    if not set(frappe.get_roles()) & {"System Manager", "Accounting Manager"}:
+        frappe.throw(frappe._("Only the Owner or an Accounting Manager may download the print pack for the paper check."), frappe.PermissionError)
     frappe.has_permission("Company", "read", company, throw=True)
     data, found = build(company)
     from ph_cas.audit.events import record
