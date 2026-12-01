@@ -153,3 +153,42 @@ def redirect_staging_mail(doc, method=None):
         r.recipient = box
     if doc.get("show_as_cc"):
         doc.show_as_cc = ""
+
+
+@frappe.whitelist()
+def check_pages() -> list[dict]:
+    """Definition of Ready, past sign-in (B103, LDG-258): builds the desk boot as each UAT account,
+    as the first page after sign-in does, and reports whether it loads. Staging only."""
+    from frappe.boot import get_bootinfo
+
+    from ph_cas.qa.api import require_staging
+
+    require_staging()
+    frappe.only_for("System Manager")
+    me = frappe.session.user
+    out = []
+    for a in accounts():
+        row = {"user": a["email"]}
+        if not frappe.db.exists("User", a["email"]):
+            row["loads"] = False
+            row["error"] = "no such user"
+            out.append(row)
+            continue
+        try:
+            frappe.set_user(a["email"])
+            frappe.local.boot = None
+            b = get_bootinfo()
+            for hook in frappe.get_hooks("extend_bootinfo"):  # as frappe.sessions.get does on a page load
+                frappe.get_attr(hook)(bootinfo=b)
+            row["loads"] = True
+            help_items = (b.get("navbar_settings") or {}).get("help_dropdown") or []
+            row["help"] = [i.get("item_label") if hasattr(i, "get") else getattr(i, "item_label", None) for i in help_items]
+            fw = [x for x in (b.get("app_data") or []) if isinstance(x, dict) and x.get("app_name") == "frappe"]
+            row["framework_rail"] = [e.get("title") for e in (fw[0].get("dock") or [])] if fw else []
+        except Exception as e:
+            row["loads"] = False
+            row["error"] = f"{type(e).__name__}: {e}"
+        finally:
+            frappe.set_user(me)
+        out.append(row)
+    return out
