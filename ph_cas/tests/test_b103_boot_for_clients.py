@@ -31,8 +31,7 @@ class TestB103(IntegrationTestCase):
 
     def test_owner_boot_builds(self):
         b = self._boot(_user("b103.owner@example.test", R.PROFILES[R.OWNER]))
-        labels = [R._get(i, "item_label") for i in (R._get(b.navbar_settings, "help_dropdown") or [])]
-        self.assertNotIn("System Health", labels)
+        self.assertFalse(b.ph_cas_user["provider_staff"])  # the Help condition reads this (B104)
 
     def test_staff_and_accountant_boot_builds(self):
         self._boot(_user("b103.staff@example.test", R.PROFILES[R.STAFF]))

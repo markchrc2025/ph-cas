@@ -48,3 +48,30 @@ frappe.ui.form.on("*", {
 		}
 	};
 })();
+
+// B104 (retest 10 look-out): opening a page the role may not use (for example /desk/ph-cas-settings)
+// made the server answer "No permission for Page". Say which page it was, in plain words.
+(function () {
+	const base = frappe.msgprint;
+	const page_title = () => {
+		const seg = (window.location.pathname.split("/").filter(Boolean).pop() || "").replace(/-/g, " ");
+		const map = { "ph cas settings": "Sentire Ledger Settings", "ph subscription": "Subscription" };
+		return map[seg] || seg.replace(/\b\w/g, (c) => c.toUpperCase());
+	};
+	frappe.msgprint = function (msg, title, ...rest) {
+		try {
+			const text = typeof msg === "string" ? msg : msg && msg.message;
+			if (text && /No permission for Page/i.test(text)) {
+				const what = page_title();
+				const nice = what
+					? __("Your role cannot open {0}. Ask an Accounting Manager or the Owner if you need it.", [frappe.utils.escape_html(what)])
+					: __("Your role cannot open this page. Ask an Accounting Manager or the Owner if you need it.");
+				if (typeof msg === "string") msg = nice;
+				else msg = Object.assign({}, msg, { message: nice });
+			}
+		} catch (e) {
+			/* leave the message as it was */
+		}
+		return base.call(this, msg, title, ...rest);
+	};
+})();

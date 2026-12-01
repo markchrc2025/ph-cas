@@ -54,7 +54,7 @@ class TestB101(IntegrationTestCase):
         self.assertEqual([e["title"] for e in b.dock["frappe"]], ["Users", "Data"])  # B102: an allow list
         self.assertEqual([e["title"] for e in b.dock["ph_cas"]], ["Sentire Ledger"])
         self.assertEqual(fw["app_title"], "Users and data")
-        self.assertEqual([i["item_label"] for i in b.navbar_settings["help_dropdown"]], ["About"])
+        # B104: Help is handled on the Navbar Settings rows (condition), not in the boot
         self.assertEqual(b.user["can_read"], ["User", "Sales Invoice"])
         self.assertEqual(b.user["can_create"], ["User"])
         self.assertIn("System", b.module_sidebars)  # still reachable by address
@@ -65,7 +65,6 @@ class TestB101(IntegrationTestCase):
         b = _boot()
         R.hide_system_tools(b)
         self.assertEqual(len(b.dock["frappe"]), 12)
-        self.assertEqual(len(b.navbar_settings["help_dropdown"]), 3)
         self.assertTrue(b.app_data[0]["on_apps_screen"])
 
     def test_flow_launcher_stripped_for_client(self):
