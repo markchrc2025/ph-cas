@@ -141,26 +141,79 @@ def _provider() -> bool:
 def hide_system_tools(bootinfo):
     """extend_bootinfo: for everyone but the provider, the framework app is off the apps screen,
     its rail shows only Users, Email and Data under the label "Users and data", other apps' rails
-    lose the system areas, Help has no System Health, and Studio and Flow are not offered."""
-    if _provider():
+    lose the system areas, Help has no System Health, and Studio and Flow are not offered.
+
+    B103 (LDG-258): the boot holds shared, cached objects (Navbar Settings is a Document, not a
+    dict, and app data can be cached). Each part is copied before it is changed and put back as a
+    plain value, so nothing cached is touched, and any error leaves the boot as it was: hiding a
+    menu must never stop a page from loading."""
+    try:
+        if _provider():
+            return
+    except Exception:
         return
-    for app in bootinfo.get("app_data") or []:
-        if app.get("app_name") == "frappe":
+    for part in (_hide_apps, _hide_docks, _hide_help, _hide_doctypes):
+        try:
+            part(bootinfo)
+        except Exception:
+            frappe.log_error(title="Sentire Ledger: hide_system_tools", message=frappe.get_traceback())
+
+
+def _plain(value):
+    import copy
+
+    if hasattr(value, "as_dict"):
+        value = value.as_dict()
+    return copy.deepcopy(value)
+
+
+def _get(obj, key):
+    return obj.get(key) if hasattr(obj, "get") else getattr(obj, key, None)
+
+
+def _hide_apps(bootinfo):
+    apps = bootinfo.get("app_data")
+    if not isinstance(apps, list):
+        return
+    out = []
+    for app in apps:
+        app = _plain(app)
+        if isinstance(app, dict) and app.get("app_name") == "frappe":
             app["on_apps_screen"] = 0
             app["app_title"] = _(CLIENT_FRAMEWORK_TITLE)
             if isinstance(app.get("dock"), list):
                 app["dock"] = [e for e in app["dock"] if _client_area(e)]
-    dock = bootinfo.get("dock") or {}
-    if isinstance(dock, dict):
-        for app, entries in dock.items():
-            if isinstance(entries, list):
-                keep = _client_area if app == "frappe" else (lambda e: not _system_area(e))
-                dock[app] = [e for e in entries if keep(e)]
+        out.append(app)
+    bootinfo["app_data"] = out
+
+
+def _hide_docks(bootinfo):
+    dock = bootinfo.get("dock")
+    if not isinstance(dock, dict):
+        return
+    dock = _plain(dock)
+    for app, entries in dock.items():
+        if isinstance(entries, list):
+            keep = _client_area if app == "frappe" else (lambda e: not _system_area(e))
+            dock[app] = [e for e in entries if keep(e)]
+    bootinfo["dock"] = dock
+
+
+def _hide_help(bootinfo):
     nav = bootinfo.get("navbar_settings")
-    help_items = nav.get("help_dropdown") if nav else None
-    if isinstance(help_items, list):
-        nav["help_dropdown"] = [i for i in help_items if (i.get("item_label") if isinstance(i, dict) else getattr(i, "item_label", None)) not in PROVIDER_ONLY_HELP]
-    user = bootinfo.get("user") or {}
+    if not nav:
+        return
+    nav = _plain(nav)
+    items = nav.get("help_dropdown") if isinstance(nav, dict) else None
+    if isinstance(items, list):
+        nav["help_dropdown"] = [i for i in items if _get(i, "item_label") not in PROVIDER_ONLY_HELP]
+    bootinfo["navbar_settings"] = nav
+
+
+def _hide_doctypes(bootinfo):
+    user = bootinfo.get("user")
+    if not hasattr(user, "get"):
+        return
     for key in ("can_read", "can_create", "can_write", "can_search", "can_get_report", "can_select"):
         if isinstance(user.get(key), list):
             user[key] = [d for d in user[key] if not str(d).startswith(PROVIDER_ONLY_PREFIXES)]
