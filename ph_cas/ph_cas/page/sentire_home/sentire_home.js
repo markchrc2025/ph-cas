@@ -159,12 +159,19 @@ class SentireHome {
 			)
 			.join("");
 		$o.html(`<div class="sl-card">
-			<div class="sl-card-head"><span>${e(ob.title)} <small>${ob.done} ${__("of")} ${ob.total} ${__("done")}</small></span>
+			<div class="sl-card-head"><span>${e(ob.title)} <small>${ob.all_done ? __("All done") : `${ob.done} ${__("of")} ${ob.total} ${__("done")}`}</small></span>
 			<button class="btn btn-xs btn-default sl-dismiss">${__("Dismiss")}</button></div>
 			<ol class="sl-steps">${steps}</ol></div>`);
 		$o.find(".sl-step-watch").on("click", (ev) => {
 			ev.preventDefault();
 			ph_cas.tutorials.open_dialog(ev.currentTarget.dataset.video);
+		});
+		// B102: a checklist link opens its form for the company chosen on Home, not the default one
+		$o.find(".sl-step-go").on("click", (ev) => {
+			if (!this.company) return;
+			ev.preventDefault();
+			frappe.route_options = { company: this.company };
+			frappe.set_route(ev.currentTarget.getAttribute("href"));
 		});
 		$o.find(".sl-dismiss").on("click", () =>
 			frappe.xcall("ph_cas.home.dashboard.hide_onboarding").then(() => $o.empty())

@@ -141,7 +141,9 @@ def download_pack(company: str, year: int):
         for name, content in out["files"].items():
             z.writestr(name, content)
     frappe.response["type"] = "binary"
-    frappe.response["filename"] = f"ebooks_{year}_{company}.zip".replace(" ", "_")
+    from ph_cas.filenames import file_stem
+
+    frappe.response["filename"] = f"ebooks_{year}_{file_stem(company)}.zip"
     frappe.response["filecontent"] = buf.getvalue()
     from ph_cas.audit.events import record
 

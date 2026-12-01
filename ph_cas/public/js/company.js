@@ -66,9 +66,14 @@ frappe.ui.form.on("Company", {
                 });
             }, ph_cas_menu());
             // B78: the print pack for the paper check at 100% (specimens; no print is counted)
-            frm.add_custom_button(__("Print pack for the paper check"), () => {
-                window.open(`/api/method/ph_cas.invoicing.paper_check.download?company=${encodeURIComponent(frm.doc.name)}`);
-            }, ph_cas_menu());
+            // B102: the pack takes 2 to 3 minutes; say so while it builds, and show a refusal as a message
+            if (frappe.user.has_role(["System Manager", "Accounting Manager"])) {
+                frm.add_custom_button(__("Print pack for the paper check"), () => ph_cas.download_with_progress(
+                    `/api/method/ph_cas.invoicing.paper_check.download?company=${encodeURIComponent(frm.doc.name)}`,
+                    __("Building the print pack for the paper check. This takes 2 to 3 minutes; keep this tab open."),
+                    `paper-check-${frappe.scrub(frm.doc.name)}.pdf`
+                ), ph_cas_menu());
+            }
             // B73: Philippine import templates (customers, suppliers, items, opening balances, open items)
             frm.add_custom_button(__("Import from a template"), () => ph_cas.import_dialog({ company: frm.doc.name, kind: "balances" }), ph_cas_menu());
             if (!frm.doc.enable_perpetual_inventory) {
@@ -95,3 +100,38 @@ frappe.ui.form.on("Company", {
         }
     },
 });
+
+// B102: download a slow file with a progress message; a refusal or error shows as a message
+frappe.provide("ph_cas");
+ph_cas.download_with_progress = function (url, message, fallback_name) {
+    const d = new frappe.ui.Dialog({ title: __("Please wait"), static: true });
+    d.$body.html(`<p>${frappe.utils.escape_html(message)}</p><div class="progress"><div class="progress-bar progress-bar-striped active" style="width:100%"></div></div><p class="text-muted small ph-elapsed"></p>`);
+    d.get_close_btn && d.get_close_btn().hide();
+    d.show();
+    const started = Date.now();
+    const tick = setInterval(() => d.$body.find(".ph-elapsed").text(__("{0} seconds", [Math.round((Date.now() - started) / 1000)])), 1000);
+    const done = () => { clearInterval(tick); d.hide(); };
+    fetch(url, { credentials: "same-origin", headers: { "X-Frappe-CSRF-Token": frappe.csrf_token } })
+        .then(async (r) => {
+            if (!r.ok) {
+                let msg = __("The file could not be made.");
+                try {
+                    const j = await r.json();
+                    const m = j._server_messages ? JSON.parse(j._server_messages).map((x) => JSON.parse(x).message).join(" ") : j.exception;
+                    if (m) msg = String(m).replace(/^[\w.]+Error:\s*/, "");
+                } catch (e) { /* not JSON */ }
+                throw new Error(msg);
+            }
+            const cd = r.headers.get("Content-Disposition") || "";
+            const name = (cd.match(/filename="?([^";]+)"?/) || [])[1] || fallback_name;
+            const blob = await r.blob();
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+            done();
+        })
+        .catch((e) => { done(); frappe.msgprint({ title: __("Not done"), message: frappe.utils.escape_html(e.message), indicator: "red" }); });
+};

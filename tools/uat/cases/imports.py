@@ -93,7 +93,7 @@ CASES = [
      "Role": "Owner A", "Preconditions": "LDG-IM-011 done",
      "Test Steps": "1. Company > UAT Bagong Bukas Corp. > Sentire Ledger menu > Go-live checklist",
      "Test Data": "None",
-     "Expected Result": "Working: first entry 147,400.00 each side; second entry debits 56,000.00 (Debtors) and credits 33,600.00 + 22,400.00 = 56,000.00; together 203,400.00 each side\n1. \"Opening account balances\" ✓ \"2 opening entr(ies); debits 203,400.00 = credits 203,400.00\"\n2. \"Open invoices and bills from the old books\" ✓ \"1 customer(s), 1 supplier(s) with opening balances\"",
+     "Expected Result": "Working: first entry 147,400.00 each side; second entry debits 56,000.00 (Debtors) and credits 33,600.00 + 22,400.00 = 56,000.00; together 203,400.00 each side\n1. \"Opening account balances\" ✓ \"2 opening entr(ies); debits 203,400.00 = credits 203,400.00\"\n2. \"Open invoices and bills from the old books\" ✓ \"1 customer(s), 1 supplier(s) in the opening entry\"",
      "Priority": "P2", "Depends On": "LDG-IM-011", "Side Effects": "None"},
     {"Case ID": "LDG-IM-013", "Module": "Supplier", "Linked Issue": "LDG-136",
      "Test Scenario": "Batch edit runs each record through its own validation",
