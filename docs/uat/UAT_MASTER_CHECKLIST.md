@@ -6,7 +6,7 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 
 | # | Workbook | UAT task | Cases | P1 | HUMAN | Owner A | Accounting Manager A | Accountant A | Staff A | Accountant B |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Company setup and modules](setup-company/UAT_LDG_setup-company_0.1.0+efb036e6be15.xlsx) | LDG-163 | 10 | 2 | 1 | 8 | 1 | 1 | 0 | 0 |
+| 1 | [Company setup and modules](setup-company/UAT_LDG_setup-company_0.1.0+d18337d2f363.xlsx) | LDG-163 | 10 | 2 | 1 | 8 | 1 | 1 | 0 | 0 |
 | 2 | [Paid in full now, credit card and counter views](paid-now-card-counter/UAT_LDG_paid-now-card-counter_0.1.0+e014db15dbc5.xlsx) | LDG-148 | 15 | 7 | 0 | 10 | 0 | 1 | 3 | 1 |
 | 3 | [Record an expense](record-expense/UAT_LDG_record-expense_0.1.0+e014db15dbc5.xlsx) | LDG-144 | 9 | 7 | 0 | 0 | 0 | 7 | 1 | 1 |
 | 4 | [Roles and permissions](roles-permissions/UAT_LDG_roles-permissions_0.1.0+efb036e6be15.xlsx) | LDG-154 | 40 | 29 | 0 | 5 | 11 | 15 | 14 | 4 |
