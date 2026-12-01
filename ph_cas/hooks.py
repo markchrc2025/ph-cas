@@ -130,6 +130,8 @@ has_permission = {
     # B79: the chart of accounts belongs to the Owner and the Accounting Manager
     "Account": "ph_cas.setup.roles.chart_limit",
     "Cost Center": "ph_cas.setup.roles.chart_limit",
+    # B104 (LDG-259): the System Health Report is the provider's
+    "System Health Report": "ph_cas.setup.roles.system_health_permission",
     # B69: the Staff profile (was Cashier) stays at the counter
     **{dt: "ph_cas.setup.roles.cashier_limit" for dt in ("Purchase Invoice", "Purchase Order", "Purchase Receipt", "Journal Entry", "Supplier", "Payment Entry",
                                                          "PH Tax Return", "PH 2307 Issued", "PH Alphalist File")},

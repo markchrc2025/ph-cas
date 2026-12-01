@@ -36,6 +36,10 @@ DEFAULT_SIGNATORY_POSITION = "Owner"
 HIDDEN_HELP_ITEMS = ("Frappe Support", "Frappe School", "Documentation", "User Forum", "Report an Issue", "Keyboard Shortcuts")
 WORKSPACE = "Sentire Ledger"
 HELP_ACTIONS = [("Get help", "ph_cas.get_help()"), ("Your plan", "ph_cas.show_plan()")]
+# B104 (LDG-259): Help items only the provider sees. The framework replaces the boot's Navbar
+# Settings after every boot hook, so the rule lives on the row itself, as its display condition.
+PROVIDER_ONLY_HELP = ("System Health",)
+PROVIDER_CONDITION = "frappe.boot.ph_cas_user && frappe.boot.ph_cas_user.provider_staff"
 
 
 def product_name() -> str:
@@ -131,6 +135,9 @@ def _navbar_settings(product: str):
     for row in nb.get("help_dropdown") or []:
         if row.item_label in HIDDEN_HELP_ITEMS and not row.hidden:
             row.hidden = 1
+            changed = True
+        if row.item_label in PROVIDER_ONLY_HELP and (row.get("condition") or "") != PROVIDER_CONDITION:
+            row.condition = PROVIDER_CONDITION
             changed = True
         if row.item_label == wanted_label:
             seen_contact = True
