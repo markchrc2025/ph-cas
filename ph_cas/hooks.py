@@ -31,7 +31,7 @@ def _build_tag() -> str:
 
 
 _V = _build_tag()
-app_include_js = [f"{p}?v={_V}" for p in ["/assets/ph_cas/js/branding.js", "/assets/ph_cas/js/approvals.js", "/assets/ph_cas/js/tutorials.js", "/assets/ph_cas/js/modules.js", "/assets/ph_cas/js/expense.js", "/assets/ph_cas/js/imports.js", "/assets/ph_cas/js/help.js", "/assets/ph_cas/js/counter.js", "/assets/ph_cas/js/no_rights.js", "/assets/ph_cas/js/tree_fix.js", "/assets/ph_cas/js/bir2307.js", "/assets/ph_cas/js/read_only.js"]]
+app_include_js = [f"{p}?v={_V}" for p in ["/assets/ph_cas/js/branding.js", "/assets/ph_cas/js/approvals.js", "/assets/ph_cas/js/tutorials.js", "/assets/ph_cas/js/modules.js", "/assets/ph_cas/js/expense.js", "/assets/ph_cas/js/imports.js", "/assets/ph_cas/js/help.js", "/assets/ph_cas/js/user_menu.js", "/assets/ph_cas/js/counter.js", "/assets/ph_cas/js/no_rights.js", "/assets/ph_cas/js/tree_fix.js", "/assets/ph_cas/js/bir2307.js", "/assets/ph_cas/js/read_only.js"]]
 app_include_css = [f"/assets/ph_cas/css/sentire.css?v={_V}"]
 boot_session = "ph_cas.branding.boot_session"
 # B102 (LDG-254): no Flow chat launcher on the pages of client users
