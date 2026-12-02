@@ -18,7 +18,7 @@ TIERS = {
     "Internal": {"max_users": 0, "max_companies": 0, "max_branches": 0, "monthly_invoice_limit": 0},
     "Solo": {"max_users": 1, "max_companies": 1, "max_branches": 1, "monthly_invoice_limit": 150},
     "Team": {"max_users": 5, "max_companies": 1, "max_branches": 3, "monthly_invoice_limit": 1000},
-    "Business": {"max_users": 15, "max_companies": 1, "max_branches": 0, "monthly_invoice_limit": 0},
+    "Business": {"max_users": 15, "max_companies": 3, "max_branches": 0, "monthly_invoice_limit": 0},  # B105: 3 (owner, 2 Dec 2026)
     "Enterprise": {"max_users": 0, "max_companies": 0, "max_branches": 0, "monthly_invoice_limit": 0},
 }
 
@@ -53,7 +53,11 @@ def setup():
 
 
 def set_tier(tier: str, subscription_until: str | None = None, pilot_until: str | None = None, **overrides) -> dict:
-    """Write a tier and its limits to PH CAS Settings. Overrides replace single limits (add-ons)."""
+    """Write a tier and its limits to PH CAS Settings. Overrides replace single limits (add-ons).
+
+    Add-on companies (B105, owner 2 Dec 2026): a company beyond the plan's limit is sold per company
+    (PHP 2,000 a month, Business and up, commercial model of 9 Nov 2026);
+    the provider records it as an override, for example set_tier("Business", max_companies=4)."""
     if tier not in TIERS:
         frappe.throw(_("Unknown tier {0}. Known: {1}").format(tier, ", ".join(TIERS)), PHTierError)
     limits = dict(TIERS[tier])
@@ -208,7 +212,7 @@ TIER_NOTES = {
     "Internal": "The provider's own site: no limits.",
     "Solo": "One user, one company, up to 150 invoices a month.",
     "Team": "Up to 5 users, one company with up to 3 branches, up to 1,000 invoices a month.",
-    "Business": "Up to 15 users, one company, any number of branches and invoices.",
+    "Business": "Up to 15 users, up to 3 companies, any number of branches and invoices.",
     "Enterprise": "No limits on users, companies, branches or invoices.",
 }
 
@@ -224,7 +228,11 @@ def my_plan() -> dict:
     for key, label, used in (("max_users", _("Users"), u["users"]), ("max_companies", _("Companies"), u["companies"]),
                              ("max_branches", _("Branches besides the head office"), u["branches"]), ("monthly_invoice_limit", _("Invoices this month"), u["invoices_this_month"])):
         lim = u[key]
-        rows.append({"label": label, "used": used, "limit": lim or None, "near": bool(lim and used >= 0.8 * lim)})
+        # B105: a row past its limit is "over" and says what to do; the site keeps working, but no
+        # new user, company or branch is added until it fits (validate_* refuse)
+        over = bool(lim and used > lim)
+        rows.append({"label": label, "used": used, "limit": lim or None, "near": bool(lim and used >= 0.8 * lim),
+                     "over": over, "fix": _("Reduce to {0} or change plan").format(lim) if over else ""})
     status = check_subscription_status()
     from ph_cas.modules.api import catalogue
 
