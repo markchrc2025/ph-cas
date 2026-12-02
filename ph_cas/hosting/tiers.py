@@ -55,7 +55,8 @@ def setup():
 def set_tier(tier: str, subscription_until: str | None = None, pilot_until: str | None = None, **overrides) -> dict:
     """Write a tier and its limits to PH CAS Settings. Overrides replace single limits (add-ons).
 
-    Add-on companies (B105, owner 2 Dec 2026): a company beyond the plan's limit is sold per company;
+    Add-on companies (B105, owner 2 Dec 2026): a company beyond the plan's limit is sold per company
+    (PHP 2,000 a month, Business and up, commercial model of 9 Nov 2026);
     the provider records it as an override, for example set_tier("Business", max_companies=4)."""
     if tier not in TIERS:
         frappe.throw(_("Unknown tier {0}. Known: {1}").format(tier, ", ".join(TIERS)), PHTierError)
