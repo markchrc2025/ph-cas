@@ -38,7 +38,7 @@ CASES = [
          "None",
          ["Step 1: on the first click, Your plan closes and only the \"Change plan\" dialog shows; Business has an \"Upgrade now\" button; Solo has \"Downgrade at the end of the paid period\" or \"Not yet:\" with what to reduce",
           "Step 2: green alert \"You are now on Business.\"",
-          "Step 3: \"Your plan: Business\"; Users of 15; Companies of 1; Branches no limit; Invoices this month no limit",
+          "Step 3: \"Your plan: Business\"; Users of 15; Companies 4 of 3 in red with \"Reduce to 3 or change plan\"; Branches no limit; Invoices this month no limit (owner-approved 2 Dec 2026: Business allows 3 companies)",
           "Event Log (sidebar): the newest row has Event plan_change, with Team to Business in its details"],
          "P1", "LDG-PS-003", "Changes the staging tier to Business"),
     case("LDG-PS-006", "Help > Your plan", I, "A downgrade the site does not fit is refused with what to reduce", "Owner A", "LDG-PS-005 done",

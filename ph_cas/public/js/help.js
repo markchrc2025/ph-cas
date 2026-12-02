@@ -5,8 +5,8 @@ ph_cas.show_plan = function () {
 	frappe.xcall("ph_cas.hosting.tiers.my_plan").then((p) => {
 		const e = frappe.utils.escape_html;
 		const rows = p.rows.map((r) => `<tr><td style="padding:4px 8px">${e(r.label)}</td>`
-			+ `<td style="padding:4px 8px;text-align:right;${r.near ? "color:var(--orange-600);font-weight:600" : ""}">${r.used.toLocaleString()}</td>`
-			+ `<td style="padding:4px 8px;color:var(--text-muted)">${r.limit ? __("of {0}", [r.limit.toLocaleString()]) : __("no limit")}</td></tr>`).join("");
+			+ `<td style="padding:4px 8px;text-align:right;${r.over ? "color:var(--red-600);font-weight:600" : r.near ? "color:var(--orange-600);font-weight:600" : ""}">${r.used.toLocaleString()}</td>`
+			+ `<td style="padding:4px 8px;${r.over ? "color:var(--red-600)" : "color:var(--text-muted)"}">${r.limit ? __("of {0}", [r.limit.toLocaleString()]) : __("no limit")}${r.over ? ` · ${e(r.fix)}` : ""}</td></tr>`).join("");
 		const dates = [];
 		if (p.subscription_until) dates.push(`${__("Paid until")} ${frappe.datetime.str_to_user(p.subscription_until)}${p.expired ? ` <b style="color:var(--red-600)">${__("(expired)")}</b>` : ""}`);
 		if (p.pilot_until) dates.push(`${__("Pilot until")} ${frappe.datetime.str_to_user(p.pilot_until)}${p.pilot_ended ? ` <b style="color:var(--red-600)">${__("(ended)")}</b>` : ""}`);

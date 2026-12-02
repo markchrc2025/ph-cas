@@ -10,6 +10,12 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B105 Plan company limits (2 Dec 2026)
+- Owner decision 2 Dec 2026: Business allows 3 companies (was 1); Solo and Team stay at 1; Enterprise has no limit. Extra companies are an add-on per company at PHP 2,000 a month (Business and up, as in the 9 Nov 2026 commercial model), recorded by the provider as a limit override (set_tier(..., max_companies=n)). Patch b105 raises sites already on Business from 1 to 3.
+- Help > Your plan: a row past its limit shows in red with "Reduce to n or change plan". The site keeps working; only new users, companies or branches are refused until it fits (unchanged).
+- UAT: PS-005 expected "Companies 4 of 3" in red (owner-approved).
+- Tests: +3 (test_b105_plan_limits).
+
 ## B104 System Health for the provider only (1 Dec 2026)
 - LDG-259 (High, retest 10 second run): the framework puts its own Navbar Settings back into the boot after every boot hook (frappe.sessions.get), so B102 to B103's Help filter never reached the page. The System Health row now carries a display condition (provider only) that the framework itself evaluates when it draws Help; the System Health Report refuses every client (has_permission), so the address does not open either. The unused boot filter is removed.
 - The pre-handover check ph_cas.qa.uat.check_pages now builds the boot through frappe.sessions.get, as the page does, and reports the Help items the page shows and whether System Health may be opened.
