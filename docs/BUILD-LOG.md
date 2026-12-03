@@ -10,6 +10,11 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B107 No panel over the sidebar from the far-left icons (3 Dec 2026)
+- LDG-262 (Medium, retest 13; the owner the same day): hovering the far-left column of icons (the dock) laid a panel of names over the sidebar (B51). It covered the sidebar's top row and its menu, its own top row ("Sentire Ledger (staging)", a link to the apps screen) looked like that menu without one, and its foot (your initials) kept the narrow width, leaving a grey stub.
+- The panel is removed (sentire.css, branding.js). Each icon names itself in the framework's tooltip beside it, which the panel had been hiding. Help and Your plan stay one click away under your initials (B106) and in the sidebar's top-row menu.
+- UAT: PS-009 rewritten for the open and the folded sidebar.
+
 ## B106 Your plan from your initials; the sidebar header keeps its arrow (3 Dec 2026)
 - LDG-261 (High, owner during retest 12): inside the app the initials menu (bottom left) had only My Settings, Manage Dock, Reload and Logout, while the apps screen's initials menu has About, Get help and Your plan. The hover sidebar's top row hid its arrow (a long name pushed it past the panel's edge), the blue mark at the top left is a link to the apps screen, and the UAT steps named a menu nobody could see.
 - user_menu.js adds Navbar Settings' help rows (About, Get help, Your plan) to the initials menu inside the app, before Logout, with their conditions (System Health stays provider-only, B104). sentire.css keeps the header's arrow visible and shortens the name with "...". branding.js keeps the hover sidebar open while a menu on it is open.
