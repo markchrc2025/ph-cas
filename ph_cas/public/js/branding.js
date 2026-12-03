@@ -61,9 +61,20 @@
 			clearTimeout(timer);
 			timer = setTimeout(() => $container.addClass("sl-peek"), 120);
 		});
+		// B106: the header's menu opens beside the sidebar, so the pointer leaves the sidebar to
+		// reach it. Keep the peek open while that menu (or any menu on the sidebar) is open, and
+		// fold it once the menu has closed and the pointer is elsewhere.
+		const fold = () => {
+			if ($container.find('.body-sidebar [aria-expanded="true"]').length) {
+				timer = setTimeout(fold, 300);
+				return;
+			}
+			if ($container.find(".body-sidebar:hover").length) return;
+			$container.removeClass("sl-peek");
+		};
 		$container.on("mouseleave", ".body-sidebar", () => {
 			clearTimeout(timer);
-			timer = setTimeout(() => $container.removeClass("sl-peek"), 200);
+			timer = setTimeout(fold, 200);
 		});
 		// a click that navigates or toggles folds the peek at once
 		$container.on("click", ".body-sidebar .item-anchor, .sidebar-collapse-arrow", () => $container.removeClass("sl-peek"));

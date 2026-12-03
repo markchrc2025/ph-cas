@@ -10,6 +10,12 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B106 Your plan from your initials; the sidebar header keeps its arrow (3 Dec 2026)
+- LDG-261 (High, owner during retest 12): inside the app the initials menu (bottom left) had only My Settings, Manage Dock, Reload and Logout, while the apps screen's initials menu has About, Get help and Your plan. The hover sidebar's top row hid its arrow (a long name pushed it past the panel's edge), the blue mark at the top left is a link to the apps screen, and the UAT steps named a menu nobody could see.
+- user_menu.js adds Navbar Settings' help rows (About, Get help, Your plan) to the initials menu inside the app, before Logout, with their conditions (System Health stays provider-only, B104). sentire.css keeps the header's arrow visible and shortens the name with "...". branding.js keeps the hover sidebar open while a menu on it is open.
+- UAT: plan cases now start from "Click your initials (UO, bottom left)"; the Upgrade now click is a HUMAN step; new PS-008 (initials menu, Owner and Accountant) and PS-009 (sidebar header arrow and menu).
+- Tests: +3 (test_b106_user_menu, runs the script in node with the site's real Navbar Settings rows).
+
 ## B105 Plan company limits (2 Dec 2026)
 - Owner decision 2 Dec 2026: Business allows 3 companies (was 1); Solo and Team stay at 1; Enterprise has no limit. Extra companies are an add-on per company at PHP 2,000 a month (Business and up, as in the 9 Nov 2026 commercial model), recorded by the provider as a limit override (set_tier(..., max_companies=n)). Patch b105 raises sites already on Business from 1 to 3.
 - Help > Your plan: a row past its limit shows in red with "Reduce to n or change plan". The site keeps working; only new users, companies or branches are refused until it fits (unchanged).

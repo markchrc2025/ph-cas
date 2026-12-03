@@ -22,7 +22,7 @@ CASES = [
           "The version row is titled \"Sentire Framework Version\"",
           "The licences section names Sentire Framework v16.60.2-sentire.1 (based on Frappe Framework 16.60.2) (MIT) and ERPNext (GNU GPL v3)"], "P1"),
     case("LDG-FW-003", "Help", I, "Get help shows the build", "Owner A", "None",
-         ["Open the menu under the product name at the top of the sidebar (Sentire Ledger) > Help > Get help; also open the apps screen (" + URL + "/desk), click the avatar at the top right and look for Get help"],
+         ["Click your initials (UO, bottom left) > Get help; also open the apps screen (" + URL + "/desk), click the avatar at the top right and look for Get help"],
          "None",
          ["The build shown in Get help matches the build on this workbook's Cover", "The avatar menu on the apps screen offers Get help and Your plan, and no \"Frappe Support\""], "P1"),
     case("LDG-FW-004", "Desk", I, "No update popup after sign-in", "Administrator", "Administrator sign-in: user Administrator, password ADMIN_PASSWORD (not STAGING_ADMIN_PASSWORD, which is qa.admin's) from the Ledger Staging app's Environment in Dokploy (the owner gives it in the chat, never in a file)",
