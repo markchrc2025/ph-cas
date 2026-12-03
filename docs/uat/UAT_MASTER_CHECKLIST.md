@@ -25,7 +25,7 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 | 17 | [Print pack for the paper check](paper-check-pack/UAT_LDG_paper-check-pack_0.1.0+e014db15dbc5.xlsx) | LDG-149 | 7 | 6 | 4 | 5 | 0 | 1 | 0 | 1 |
 | 18 | [Sentire Framework branding](framework-branding/UAT_LDG_framework-branding_0.1.0+e014db15dbc5.xlsx) | LDG-184 | 6 | 4 | 0 | 2 | 0 | 0 | 0 | 0 |
 | 19 | [Get to know Sentire Ledger checklist](get-to-know/UAT_LDG_get-to-know_0.1.0+efb036e6be15.xlsx) | LDG-153 | 10 | 7 | 0 | 8 | 0 | 1 | 0 | 1 |
-| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+d75382e68d2d.xlsx) | LDG-153 | 9 | 5 | 0 | 8 | 0 | 2 | 0 | 0 |
+| 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+eb4a02a65149.xlsx) | LDG-153 | 9 | 5 | 0 | 8 | 0 | 2 | 0 | 0 |
 | | **Total** | | **263** | **161** | **19** | **88** | **34** | **101** | **38** | **16** |
 
 Role columns count the cases that sign in as that account (in the Role column or in the steps).
@@ -296,4 +296,4 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-PS-006 | plan-and-settings | P1 | Owner A | A downgrade the site does not fit is refused with what to reduce |
 | LDG-PS-007 | plan-and-settings | P3 | Owner A | Enterprise is not self-service |
 | LDG-PS-008 | plan-and-settings | P1 | Owner A | Your initials open About, Get help and Your plan inside the app |
-| LDG-PS-009 | plan-and-settings | P2 | Owner A | The sidebar's top row shows its arrow and its menu stays open |
+| LDG-PS-009 | plan-and-settings | P2 | Owner A | Nothing covers the sidebar; its top row keeps its arrow and menu |
