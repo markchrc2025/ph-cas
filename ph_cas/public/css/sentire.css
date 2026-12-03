@@ -123,6 +123,14 @@
 		width: auto;
 		gap: 8px;
 	}
+	/* B106: the header's chevron is what says the row opens a menu. In the peek a long title
+	   pushed it past the panel's edge; the title now shortens with "..." and the chevron keeps
+	   its place at the right. */
+	.body-sidebar-container.sl-peek:not(.expanded):not(.sidebar-hidden) .body-sidebar .shell-header .drop-icon {
+		flex: 0 0 auto;
+		width: auto;
+		margin-left: auto !important;
+	}
 	.body-sidebar-container.sl-peek:not(.expanded):not(.sidebar-hidden) .body-sidebar .sidebar-user-button {
 		width: 100% !important;
 	}
@@ -214,3 +222,9 @@ body:has(.dock:is(:hover, .sl-dock-peek)) .es-tooltip { display: none !important
 	background: #000;
 	border-radius: var(--border-radius-md, 8px);
 }
+
+/* B106: the sidebar header names the module and opens the menu (Help > Your plan). Its title
+   never pushes the chevron out of sight, expanded or peeking. */
+.body-sidebar .shell-header .title-container { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.body-sidebar .shell-header .header-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.body-sidebar .shell-header .drop-icon { flex: 0 0 auto; }
