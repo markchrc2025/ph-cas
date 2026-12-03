@@ -226,7 +226,8 @@
    "onboarding": [],
    "org_steps": [],
    "keep_doctypes": [],
-   "keep_reports": []
+   "keep_reports": [],
+   "addon": "Sentire Helpdesk or Sentire Projects"
   },
   {
    "key": "support",
@@ -245,7 +246,14 @@
    "onboarding": [],
    "org_steps": [],
    "keep_doctypes": [],
-   "keep_reports": []
+   "keep_reports": [],
+   "addon": "Sentire Helpdesk or Sentire Projects"
   }
+ ],
+ "_default_comment": "B108: what a client starts with until someone saves Modules (the owner, 3 Dec 2026). Manufacturing, Quality, Projects and Assets start off; CRM and Support are add-ons.",
+ "default": [
+  "selling",
+  "buying",
+  "stock"
  ]
 }

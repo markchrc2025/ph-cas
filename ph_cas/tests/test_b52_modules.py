@@ -28,11 +28,11 @@ class TestB52Modules(IntegrationTestCase):
         frappe.db.set_single_value(api.DOCTYPE, "configured", 0)
         frappe.clear_document_cache(api.DOCTYPE, api.DOCTYPE)
 
-    def test_a_site_that_never_chose_has_everything_on(self):
-        self.assertTrue(all(api.state().values()))
+    def test_a_site_that_never_chose_has_the_default_set(self):
+        # B108: Selling, Buying and Stock; the rest start off
+        self.assertEqual(sorted(api.modules_on()), ["buying", "selling", "stock"])
         h = api.hidden()
-        self.assertEqual(h["modules"], [])
-        self.assertEqual(h["doctypes"], set())
+        self.assertEqual(set(h["modules"]), {"manufacturing", "projects", "assets", "quality", "crm", "support"})
 
     def test_switching_stock_off_hides_movements_but_not_the_masters(self):
         api.set_modules(["selling", "buying", "quality"])

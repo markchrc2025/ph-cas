@@ -14,8 +14,10 @@ report of the Frappe modules listed, plus `extra_*`, minus `keep_*` (shared mast
 Customer, Supplier and Item stay visible whatever is off). Industry presets (data/presets.json)
 pick the starting set.
 
-A site whose PH Modules was never saved has everything on, so a site upgraded to this version
-looks exactly as before until someone chooses.
+A site whose PH Modules was never saved has the default set on (B108: Selling, Buying and Stock;
+Manufacturing, Quality, Projects and Assets start off). CRM and Support are add-ons (B108): they
+come with Sentire Helpdesk or Sentire Projects, so only the provider (or the Administrator) can
+switch them, and an industry preset leaves them as they are.
 """
 
 import json
@@ -40,20 +42,30 @@ def presets() -> dict:
     return {p["industry"]: p["modules"] for p in _data("presets.json")["industries"]}
 
 
+def default_set() -> list[str]:
+    return list(_data("modules.json").get("default") or [])
+
+
+def addons() -> dict:
+    """module key -> the product it comes with (B108)."""
+    return {m["key"]: m["addon"] for m in catalogue() if m.get("addon")}
+
+
 def demo_set() -> list[str]:
     return _data("presets.json")["demo"]
 
 
 # ---- state ------------------------------------------------------------------------------------
 def state() -> dict:
-    """module key -> on (bool). Everything is on until PH Modules is saved once."""
+    """module key -> on (bool). The default set (B108) until PH Modules is saved once."""
     keys = [m["key"] for m in catalogue()]
+    default = set(default_set())
     try:
         s = frappe.get_cached_doc(DOCTYPE)
     except Exception:
-        return {k: True for k in keys}
+        return {k: k in default for k in keys}
     if not s.get("configured"):
-        return {k: True for k in keys}
+        return {k: k in default for k in keys}
     return {k: bool(s.get(f"module_{k}")) for k in keys}
 
 
@@ -62,10 +74,20 @@ def modules_on() -> list[str]:
 
 
 def set_modules(on: list[str], industry: str | None = None) -> dict:
-    """Turn exactly these modules on (and the rest off). Used by presets, the demo and tests."""
+    """Turn exactly these modules on (and the rest off). Used by presets, the demo and tests.
+    Add-ons (B108) change only for the provider or the Administrator; for anyone else they keep
+    their current state."""
+    from ph_cas.hosting.tiers import is_provider
+
+    current = state()
+    provider = is_provider()
     s = frappe.get_doc(DOCTYPE)
     for m in catalogue():
-        s.set(f"module_{m['key']}", 1 if m["key"] in on else 0)
+        k = m["key"]
+        if m.get("addon") and not provider:
+            s.set(f"module_{k}", 1 if current.get(k) else 0)
+            continue
+        s.set(f"module_{k}", 1 if k in on else 0)
     if industry is not None:
         s.industry = industry
     s.configured = 1
@@ -89,6 +111,22 @@ def apply_demo_set():
     """The open demo starts with the common set (Accounts, Selling, Buying, BIR), once."""
     if not frappe.db.get_single_value(DOCTYPE, "configured"):
         set_modules(demo_set())
+
+
+def check_addons(doc):
+    """B108: only the provider switches an add-on (CRM, Support) on or off."""
+    from ph_cas.hosting.tiers import is_provider
+
+    if is_provider():
+        return
+    current = state()
+    for k, product in addons().items():
+        if bool(doc.get(f"module_{k}")) != bool(current.get(k)):
+            label = next(m["label"] for m in catalogue() if m["key"] == k)
+            frappe.throw(
+                _("{0} is an add-on that comes with {1}. To have it, write to us from Help > Get help.").format(_(label), product),
+                title=_("Add-on"),
+            )
 
 
 def after_change(doc):

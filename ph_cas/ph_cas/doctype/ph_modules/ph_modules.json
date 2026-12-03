@@ -63,14 +63,14 @@
    "fieldname": "module_manufacturing",
    "fieldtype": "Check",
    "label": "Manufacturing",
-   "default": "1",
+   "default": "0",
    "description": "Bills of materials, work orders, production planning and subcontracting."
   },
   {
    "fieldname": "module_projects",
    "fieldtype": "Check",
    "label": "Projects",
-   "default": "1",
+   "default": "0",
    "description": "Projects, tasks and timesheets."
   },
   {
@@ -81,29 +81,29 @@
    "fieldname": "module_assets",
    "fieldtype": "Check",
    "label": "Assets",
-   "default": "1",
+   "default": "0",
    "description": "Fixed assets, depreciation schedules, asset movements and maintenance."
   },
   {
    "fieldname": "module_quality",
    "fieldtype": "Check",
    "label": "Quality",
-   "default": "1",
+   "default": "0",
    "description": "Quality goals, procedures, inspections and non-conformance."
   },
   {
    "fieldname": "module_crm",
    "fieldtype": "Check",
    "label": "CRM",
-   "default": "1",
-   "description": "Leads, opportunities, prospects, campaigns, appointments and contracts."
+   "default": "0",
+   "description": "Leads, opportunities, prospects, campaigns, appointments and contracts. Add-on: comes with Sentire Helpdesk or Sentire Projects."
   },
   {
    "fieldname": "module_support",
    "fieldtype": "Check",
    "label": "Support",
-   "default": "1",
-   "description": "Customer issues, service levels, warranty claims and maintenance visits."
+   "default": "0",
+   "description": "Customer issues, service levels, warranty claims and maintenance visits. Add-on: comes with Sentire Helpdesk or Sentire Projects."
   },
   {
    "fieldname": "configured",
@@ -115,7 +115,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-16 01:00:00.000000",
+ "modified": "2026-12-03 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "PH CAS",
  "name": "PH Modules",
