@@ -10,6 +10,12 @@ One entry per bundle, newest first. Counts are the test totals on main after the
 - System Settings "Disable Product Suggestion" is now forced on (no Frappe CRM or Helpdesk ads for System Managers).
 - Docs: docs/LEGAL-FRAMEWORK.md, docs/runbooks/framework-upstream-sync.md. D1 updated.
 - Tests: +10 (test_b81_framework). UAT: tools/uat/cases/framework_branding.py (6 cases), to hand off after the current UAT run.
+## B108 Default modules; CRM and Support are add-ons (3 Dec 2026)
+- LDG-264 (owner, 3 Dec): a client starts with Selling, Buying and Stock (Accounts, BIR and Home always on); Manufacturing, Quality, Projects and Assets start off. CRM and Support come with Sentire Helpdesk or Sentire Projects (later), so they are add-ons.
+- modules.json gains `default` and `addon`; state() uses the default set until Modules is saved; the Modules form's ticks start the same way. check_addons (PH Modules validate) refuses a change to an add-on from anyone but the provider or the Administrator; the form greys them; set_modules and presets leave them as they are for a client. Staging still seeds all nine on.
+- UAT: SU-006 updated (presets leave add-ons alone); new SU-011 (add-ons greyed and locked).
+- Tests: +6 (test_b108_module_defaults); test_b52 default case updated.
+
 ## B107 No panel over the sidebar from the far-left icons (3 Dec 2026)
 - LDG-262 (Medium, retest 13; the owner the same day): hovering the far-left column of icons (the dock) laid a panel of names over the sidebar (B51). It covered the sidebar's top row and its menu, its own top row ("Sentire Ledger (staging)", a link to the apps screen) looked like that menu without one, and its foot (your initials) kept the narrow width, leaving a grey stub.
 - The panel is removed (sentire.css, branding.js). Each icon names itself in the framework's tooltip beside it, which the panel had been hiding. Help and Your plan stay one click away under your initials (B106) and in the sidebar's top-row menu.
