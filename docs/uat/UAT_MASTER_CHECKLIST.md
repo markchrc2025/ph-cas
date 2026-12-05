@@ -6,7 +6,7 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 
 | # | Workbook | UAT task | Cases | P1 | HUMAN | Owner A | Accounting Manager A | Accountant A | Staff A | Accountant B |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Company setup and modules](setup-company/UAT_LDG_setup-company_0.1.0+d18337d2f363.xlsx) | LDG-163 | 10 | 2 | 1 | 8 | 1 | 1 | 0 | 0 |
+| 1 | [Company setup and modules](setup-company/UAT_LDG_setup-company_0.1.0+db7f946f58d4.xlsx) | LDG-163 | 11 | 2 | 1 | 9 | 1 | 1 | 0 | 0 |
 | 2 | [Paid in full now, credit card and counter views](paid-now-card-counter/UAT_LDG_paid-now-card-counter_0.1.0+e014db15dbc5.xlsx) | LDG-148 | 15 | 7 | 0 | 10 | 0 | 1 | 3 | 1 |
 | 3 | [Record an expense](record-expense/UAT_LDG_record-expense_0.1.0+e014db15dbc5.xlsx) | LDG-144 | 9 | 7 | 0 | 0 | 0 | 7 | 1 | 1 |
 | 4 | [Roles and permissions](roles-permissions/UAT_LDG_roles-permissions_0.1.0+efb036e6be15.xlsx) | LDG-154 | 40 | 29 | 0 | 5 | 11 | 15 | 14 | 4 |
@@ -26,7 +26,7 @@ Run the workbooks in this order, one UAT chat per workbook ("Run UAT for LDG-n")
 | 18 | [Sentire Framework branding](framework-branding/UAT_LDG_framework-branding_0.1.0+e014db15dbc5.xlsx) | LDG-184 | 6 | 4 | 0 | 2 | 0 | 0 | 0 | 0 |
 | 19 | [Get to know Sentire Ledger checklist](get-to-know/UAT_LDG_get-to-know_0.1.0+efb036e6be15.xlsx) | LDG-153 | 10 | 7 | 0 | 8 | 0 | 1 | 0 | 1 |
 | 20 | [Plan and settings](plan-and-settings/UAT_LDG_plan-and-settings_0.1.0+eb4a02a65149.xlsx) | LDG-153 | 9 | 5 | 0 | 8 | 0 | 2 | 0 | 0 |
-| | **Total** | | **263** | **161** | **19** | **88** | **34** | **101** | **38** | **16** |
+| | **Total** | | **264** | **161** | **19** | **89** | **34** | **101** | **38** | **16** |
 
 Role columns count the cases that sign in as that account (in the Role column or in the steps).
 
@@ -44,6 +44,7 @@ Role columns count the cases that sign in as that account (in the Role column or
 | LDG-SU-008 | setup-company | P3 | Owner A | The go-live checklist counts the users that have a role set, and not one without |
 | LDG-SU-009 | setup-company | P2 | Owner A | The Owner does not see the framework's admin areas |
 | LDG-SU-010 | setup-company | P3 | Owner A | No internal or upstream names on screen |
+| LDG-SU-011 | setup-company | P2 | Owner A | CRM and Support are add-ons the client cannot switch |
 | LDG-PN-001 | paid-now-card-counter | P2 | Owner A | Owner adds a walk-in customer, a withholding customer and a service item |
 | LDG-PN-002 | paid-now-card-counter | P2 | Owner A | Owner notes the starting numbers before the cash sale |
 | LDG-PN-003 | paid-now-card-counter | P1 | Staff A | The Staff user makes a sale paid in full now |
